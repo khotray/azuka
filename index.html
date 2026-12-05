@@ -517,7 +517,7 @@ body.home-plain #konu-pick .kp-sym { filter: none; }
 @keyframes eSwapIn { from { transform: scale(1.6); opacity: 0; } }
 /* e sayfası: simgeli sekmeler, kayan seçim */
 #v-top .etabs {
-  position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, 1.1fr); gap: 4px; padding: 4px; overflow: visible;
+  position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 4px; padding: 4px; overflow: visible;
   border-radius: 20px; background: var(--line); scroll-snap-type: none;
 }
 .tab-thumb {
@@ -2762,6 +2762,164 @@ button.ot:active { transform: scale(.97); }
 .vt-card .vt-save:empty { display: none; }
 .vt-big { font-size: 64px !important; font-weight: 600; line-height: 1 !important; color: var(--num); font-variant-numeric: tabular-nums; }
 .vt-note { color: var(--muted); font-size: 14px !important; }
+/* Mezun–öğrenci ağı */
+.ka-kat button[aria-checked="true"] { border-color: transparent; background: var(--av, #2563EB); color: #FFFFFF; }
+.ag-filtre, .il-tur, .ap-sinif { --av: #7C3AED; }
+#tp-ilan .ag-filtre, .il-tur { --av: #D97706; }
+.ap-sinif { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; }
+.ag-ph h2 { font-size: 28px; }
+.ag-ust .pl-row { min-height: 58px; }
+.ag-ust .pl-txt, .ag-row .pl-txt, .ag-kulubum .pl-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ag-ust .pl-s, .ag-row .pl-s, .ag-kulubum .pl-s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ag-ust .pl-t { font-size: 15.5px; }
+#ag-ben-av { --av: #7C3AED; }
+.ag-secim-av { --av: #0D9488; border-radius: 12px; background: linear-gradient(160deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 60%), var(--av); }
+.ag-nokta { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #DC2626; box-shadow: 0 0 0 3px color-mix(in srgb, #DC2626 22%, transparent); }
+.ag-nokta[hidden] { display: none; }
+.ab-nokta { position: absolute; top: 6px; left: calc(50% + 10px); width: 10px; height: 10px; border-radius: 50%; background: #DC2626; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9); pointer-events: none; }
+.ab-nokta[hidden] { display: none; }
+.ag-say { margin: -2px 2px 0; font-size: 13px; color: var(--muted); }
+.ag-say:empty { display: none; }
+.ag-not { margin: 0; font-size: 13.5px; color: var(--muted); }
+.ag-not[hidden] { display: none; }
+.ag-row { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.ag-row-b { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 11px 4px 11px 14px; }
+.ag-row-b:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 12px; }
+.ag-row-e { flex: none; display: flex; align-items: center; }
+.ag-row-e:empty { display: none; }
+.ag-b.ikincil, .et-katil.ikincil { background: var(--line); color: var(--fg); }
+.ag-etiketler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ag-etiketler:empty { display: none; }
+.ag-etiket { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: var(--ec, #2563EB); background: color-mix(in srgb, var(--ec, #2563EB) 13%, transparent); }
+.ag-etiket.e-ogrenci { --ec: #2563EB; }
+.ag-etiket.e-mezun { --ec: #16A34A; }
+.ag-etiket.e-hoca { --ec: #7C3AED; }
+.ag-etiket.e-yd { --ec: #0D9488; }
+.ag-etiket.e-kurul { --ec: #D97706; }
+.ag-etiket.e-sayi { --ec: var(--fg); }
+.ag-etiket.t-staj { --ec: #2563EB; }
+.ag-etiket.t-tam { --ec: #16A34A; }
+.ag-etiket.t-yari { --ec: #DB2777; }
+.ag-etiket.t-akademik { --ec: #7C3AED; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ag-etiket { color: color-mix(in srgb, var(--ec, #2563EB) 55%, #FFFFFF); background: color-mix(in srgb, var(--ec, #2563EB) 24%, transparent); } }
+:root[data-theme="dark"] .ag-etiket { color: color-mix(in srgb, var(--ec, #2563EB) 55%, #FFFFFF); background: color-mix(in srgb, var(--ec, #2563EB) 24%, transparent); }
+.ag-metin { min-height: 64px; padding-top: 10px; padding-bottom: 10px; resize: vertical; line-height: 1.45; }
+.ag-kartlar { display: flex; flex-direction: column; gap: 12px; }
+.ag-kartlar:empty { display: none; }
+.ag-kart { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 24px -18px rgba(0, 0, 0, .3); }
+.ag-kart p { margin: 0; font-size: 14.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.ag-kart p[hidden] { display: none; }
+.ag-sil { height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: none; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ag-sil.onay, .gp-uye-sil.onay { background: #DC2626; color: #FFFFFF; border-color: transparent; }
+/* İlanlar */
+.il-ust { display: flex; align-items: flex-start; gap: 12px; }
+.il-logo { width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #FFFFFF; font-size: 15px; font-weight: 800; background: linear-gradient(160deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 60%), var(--av, #2563EB); }
+.il-bas { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.il-ad { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.il-yer { font-size: 13px; color: var(--muted); }
+.il-yer:empty { display: none; }
+.il-iletisim { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.il-alt, .et-alt { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.il-kim, .et-n { font-size: 12.5px; color: var(--muted); }
+.il-eylem, .et-eylem { display: flex; gap: 8px; margin-left: auto; }
+.il-eylem:empty, .et-eylem:empty { display: none; }
+a.il-git { display: inline-flex; align-items: center; text-decoration: none; --av: #D97706; }
+/* Etkinlikler */
+.et-kart { flex-direction: row; align-items: flex-start; gap: 14px; }
+.et-gun { width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 0 6px; border-radius: 14px; color: #FFFFFF; background: linear-gradient(160deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 60%), #0D9488; }
+.et-gun b { font-size: 21px; line-height: 1; }
+.et-gun span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.et-kart.gecmis .et-gun { background: var(--line); color: var(--fg); }
+.et-ic { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.et-ad { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.et-zy { font-size: 13px; color: var(--muted); }
+.et-katil { --av: #0D9488; }
+.et-tarih { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.et-tarih label { display: flex; flex-direction: column; gap: 6px; }
+.et-tarih .oy-in { width: 100%; min-width: 0; }
+.et-gecmis { border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.et-gecmis[hidden] { display: none; }
+.et-gecmis summary { padding: 13px 16px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.et-gecmis summary small { color: var(--muted); font-weight: 500; }
+.et-gecmis .ag-kartlar { padding: 0 12px 12px; }
+.et-gecmis .ag-kart { box-shadow: none; }
+/* Kulübüm */
+.ag-kulubum { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 18px; border: 1px solid color-mix(in srgb, #2563EB 30%, var(--line)); background: linear-gradient(120deg, color-mix(in srgb, #2563EB 10%, var(--surface)), var(--surface) 70%); color: var(--fg); font-family: inherit; text-align: left; cursor: pointer; box-shadow: 0 10px 24px -18px rgba(37, 99, 235, .6); }
+.ag-kulubum[hidden] { display: none; }
+.ag-kulubum:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ag-kulubum .pl-av { width: 46px; height: 46px; border-radius: 14px; overflow: hidden; }
+.ag-kulubum-e { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2563EB; }
+.ag-kulubum .pl-t { font-size: 16.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ag-kulubum-e { color: #8FB1FF; } }
+:root[data-theme="dark"] .ag-kulubum-e { color: #8FB1FF; }
+/* Ağ profilim */
+.ap-durum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr); }
+@media (max-width: 360px) { .ap-durum button { font-size: 13px; } }
+.ap-durum button { padding: 0 4px; overflow: hidden; text-overflow: ellipsis; }
+.ap-k { display: flex; flex-direction: column; gap: 8px; }
+.ap-k[hidden] { display: none; }
+.ap-yd { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; }
+.ap-yd input { width: 20px; height: 20px; margin: 0; accent-color: #7C3AED; }
+.ap-cik { color: #DC2626; }
+.ap-cik[hidden] { display: none; }
+.ap-form .oy-btns { justify-content: space-between; }
+/* Kişi sayfası */
+.agk-bas { display: flex; align-items: center; gap: 16px; }
+.agk-bav { width: 72px; height: 72px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #FFFFFF; background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .28), transparent 60%), var(--av, #2563EB); }
+.agk-bhd { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.page .agk-bhd h2 { font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.agk-alt { margin: 0; font-size: 14px; color: var(--muted); }
+.agk-alt[hidden] { display: none; }
+.agk-eylem { display: flex; gap: 8px; }
+.agk-eylem:empty { display: none; }
+.agk-eylem .kt-onay, .agk-eylem .ms-etiket { height: 42px; padding: 0 20px; border-radius: 12px; font-size: 15px; display: inline-flex; align-items: center; }
+.agk-bilgi[hidden] { display: none; }
+.agk-satir { display: flex; flex-direction: column; gap: 2px; padding: 11px 16px; }
+.agk-satir + .agk-satir { border-top: 1px solid var(--line); }
+.agk-l { font-size: 12.5px; color: var(--muted); }
+.agk-v { font-size: 15px; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+/* Seçim */
+.sc-simdi { display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; border-radius: 18px; color: #FFFFFF; background: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .2), transparent 55%), #0D9488; box-shadow: 0 14px 28px -20px #0D9488; }
+.sc-simdi.f-once { background: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .16), transparent 55%), #475569; box-shadow: none; }
+.sc-simdi.f-oy { background: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .2), transparent 55%), #7C3AED; box-shadow: 0 14px 28px -20px #7C3AED; }
+.sc-simdi.f-sonuc { background: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .2), transparent 55%), #D97706; box-shadow: 0 14px 28px -20px #D97706; }
+.sc-simdi-e { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.sc-simdi b { font-size: 19px; }
+.sc-simdi span:last-child { font-size: 14px; opacity: .92; }
+.sc-zaman { list-style: none; margin: 0; padding: 4px 0 0; display: flex; flex-direction: column; }
+.sc-adim { position: relative; display: flex; gap: 14px; padding-bottom: 14px; }
+.sc-adim:last-child { padding-bottom: 0; }
+.sc-adim::before { content: ""; position: absolute; left: 8px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+.sc-adim:last-child::before { display: none; }
+.sc-adim.bitti::before { background: #0D9488; }
+.sc-nokta { position: relative; width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 1px; border: 2px solid var(--line); background: var(--surface); }
+.sc-adim.bitti .sc-nokta { border-color: #0D9488; background: #0D9488; }
+.sc-adim.simdi .sc-nokta { border-color: #0D9488; background: var(--surface); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 9px #0D9488; }
+.sc-adim-ic { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sc-adim-ic b { font-size: 14.5px; }
+.sc-adim.sonra .sc-adim-ic b { color: var(--muted); }
+.sc-t { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #0D9488; }
+.sc-t:empty { display: none; }
+.sc-s { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.sc-aday-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sc-aday-bas .kl-olustur { --c: #0D9488; background: #0D9488; box-shadow: 0 6px 14px -8px #0D9488; height: 36px; font-size: 14px; }
+.sc-aday-bas .kl-olustur[aria-expanded="true"] { background: var(--line); box-shadow: none; }
+.kl-bas small { color: var(--muted); font-weight: 500; }
+.sc-aday + .sc-aday, #sc-adaylar > li + li .sc-aday, #sc-kurul > li + li .sc-aday { border-top: 1px solid var(--line); }
+.sc-aday { gap: 10px; }
+.sc-kim { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: var(--fg); font-family: inherit; text-align: left; cursor: pointer; }
+.sc-kim:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+.sc-kim .ky-txt { flex: 1; }
+.sc-kim .ke-s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-kim .ke-s:empty { display: none; }
+.sc-not { font-size: 13.5px; font-style: italic; color: var(--fg); opacity: .85; overflow-wrap: anywhere; }
+.sc-not[hidden] { display: none; }
+.sc-aday .kt-btns { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.sc-aday .kt-btns:empty { display: none; }
+.sc-aday .kt-btns .gp-uye-sil { margin-left: 0; }
+.sc-aday .kt-onay { --av: #7C3AED; }
+.sc-aday .kt-onay.onay { --av: #16A34A; }
+#sc-adaylar:empty, #sc-kurul:empty, #sc-aday-k[hidden], #sc-kurul-k[hidden] { display: none; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3286,16 +3444,54 @@ button.ot:active { transform: scale(.97); }
     </div>
   </section>
 
-  <section class="view" id="v-top" hidden aria-label="Kulüpler, köyler ve matematikçiler">
+  <section class="view" id="v-top" hidden aria-label="Mezun–öğrenci ağı">
     <div class="page">
-      <section class="dr-serit" aria-label="Kulüp durumları"><ul class="dr-liste" id="dr-liste"></ul></section>
-      <div class="tabs etabs" role="tablist" aria-label="Bölümler">
+      <div class="ph ag-ph"><span class="eyebrow">Fırat Üniversitesi Matematik Bölümü</span><h2>Mezun–Öğrenci Ağı</h2></div>
+      <ul class="plist ag-ust">
+        <li><button class="pl-row pl-btn" type="button" id="ag-ben"><span class="pl-av" id="ag-ben-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v.5"/></svg></span><span class="pl-txt"><span class="pl-t" id="ag-ben-t">Ağ profilini oluştur</span><span class="pl-s" id="ag-ben-s">Öğrenci, mezun ya da öğretim üyesi olduğunu seç</span></span><span class="ag-nokta" id="ag-ben-nokta" aria-hidden="true"></span><svg class="mr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+        <li><button class="pl-row pl-btn" type="button" id="ag-secim"><span class="pl-av ag-secim-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16v7H4z"/><path d="M8 13V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V13"/><path d="M10 8.5l1.5 1.5 3-3"/><path d="M8 16.5h8"/></svg></span><span class="pl-txt"><span class="pl-t">Mezun Yönetim Kurulu</span><span class="pl-s" id="ag-secim-s">Yıllık seçim</span></span><span class="ag-nokta" id="ag-secim-nokta" aria-hidden="true" hidden></span><svg class="mr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+      </ul>
+      <div class="tabs etabs" role="tablist" aria-label="Ağ bölümleri">
         <span class="tab-thumb" id="tab-thumb" aria-hidden="true"></span>
-        <button class="tab" type="button" role="tab" id="tb-kulup" aria-selected="true" aria-controls="tp-kulup" style="--tc: #2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span class="tab-l">Kulüpler</span></button>
-        <button class="tab" type="button" role="tab" id="tb-koy" aria-selected="false" aria-controls="tp-koy" tabindex="-1" style="--tc: #0D9488"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20h19"/><path d="M4.5 20v-8.5L9.5 7l5 4.5V20"/><path d="M8 20v-4h3v4"/><path d="M14.5 13.5l3-2.6 3 2.6V20"/></svg><span class="tab-l">Köyler</span></button>
-        <button class="tab" type="button" role="tab" id="tb-kisi" aria-selected="false" aria-controls="tp-kisi" tabindex="-1" style="--tc: #7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span class="tab-l">Matematik&shy;çiler</span></button>
+        <button class="tab" type="button" role="tab" id="tb-dizin" aria-selected="true" aria-controls="tp-dizin" style="--tc: #7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2.5"/><circle cx="12.5" cy="10" r="2.6"/><path d="M8.8 16.6c.6-1.8 2.1-2.8 3.7-2.8s3.1 1 3.7 2.8"/><path d="M3 7.5h3.5M3 12h3.5M3 16.5h3.5"/></svg><span class="tab-l">Dizin</span></button>
+        <button class="tab" type="button" role="tab" id="tb-ilan" aria-selected="false" aria-controls="tp-ilan" tabindex="-1" style="--tc: #D97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18"/><path d="M11 12.5v1.8h2v-1.8"/></svg><span class="tab-l">İlanlar</span></button>
+        <button class="tab" type="button" role="tab" id="tb-kulup" aria-selected="false" aria-controls="tp-kulup" tabindex="-1" style="--tc: #2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span class="tab-l">Kulüpler</span></button>
+        <button class="tab" type="button" role="tab" id="tb-etk" aria-selected="false" aria-controls="tp-etk" tabindex="-1" style="--tc: #0D9488"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h3v3h-3z"/></svg><span class="tab-l">Etkinlikler</span></button>
       </div>
-      <div class="tpanel" id="tp-kulup" role="tabpanel" aria-labelledby="tb-kulup">
+      <div class="tpanel" id="tp-dizin" role="tabpanel" aria-labelledby="tb-dizin">
+        <label class="ml-ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><input id="dz-ara" type="search" placeholder="Ad, kurum ya da alan ara" aria-label="Ad, kurum ya da alan ara" autocomplete="off"></label>
+        <div class="ka-kat ag-filtre" id="dz-filtre" role="radiogroup" aria-label="Dizin süzgeci"><button type="button" role="radio" aria-checked="true" data-f="">Tümü</button><button type="button" role="radio" aria-checked="false" data-f="ogrenci">Öğrenci</button><button type="button" role="radio" aria-checked="false" data-f="mezun">Mezun</button><button type="button" role="radio" aria-checked="false" data-f="hoca">Öğretim üyesi</button><button type="button" role="radio" aria-checked="false" data-f="yd">Yurt dışı</button></div>
+        <p class="ag-say" id="dz-say" aria-live="polite"></p>
+        <ul class="plist ag-dizin" id="dz-liste"></ul>
+        <p class="empty" id="dz-bos" hidden>Bu aramayla eşleşen kimse yok.</p>
+        <p class="kl-durum" id="dz-durum" role="status" hidden></p>
+      </div>
+      <div class="tpanel" id="tp-ilan" role="tabpanel" aria-labelledby="tb-ilan" hidden>
+        <div class="ka-kat ag-filtre" id="il-filtre" role="radiogroup" aria-label="İlan türü"><button type="button" role="radio" aria-checked="true" data-f="">Tümü</button><button type="button" role="radio" aria-checked="false" data-f="staj">Staj</button><button type="button" role="radio" aria-checked="false" data-f="tam">Tam zamanlı</button><button type="button" role="radio" aria-checked="false" data-f="yari">Yarı zamanlı</button><button type="button" role="radio" aria-checked="false" data-f="akademik">Akademik</button></div>
+        <button class="kl-olustur" type="button" id="il-olustur" aria-expanded="false" aria-controls="il-form" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>İlan paylaş</span></button>
+        <form class="oy-form" id="il-form" hidden novalidate>
+          <label class="oy-l" for="il-baslik">Pozisyon</label>
+          <input class="oy-in" id="il-baslik" maxlength="80" autocomplete="off">
+          <label class="oy-l" for="il-kurum">Kurum</label>
+          <input class="oy-in" id="il-kurum" maxlength="60" autocomplete="organization">
+          <label class="oy-l" for="il-yer">Yer</label>
+          <input class="oy-in" id="il-yer" maxlength="60" placeholder="Şehir ya da çevrimiçi" autocomplete="off">
+          <span class="oy-l" id="il-tur-l">Tür</span>
+          <div class="ka-kat il-tur" id="il-tur" role="radiogroup" aria-labelledby="il-tur-l"><button type="button" role="radio" aria-checked="true" data-tur="staj">Staj</button><button type="button" role="radio" aria-checked="false" data-tur="tam">Tam zamanlı</button><button type="button" role="radio" aria-checked="false" data-tur="yari">Yarı zamanlı</button><button type="button" role="radio" aria-checked="false" data-tur="akademik">Akademik</button></div>
+          <label class="oy-l" for="il-aciklama">Açıklama</label>
+          <textarea class="oy-in ag-metin" id="il-aciklama" maxlength="1000" rows="4"></textarea>
+          <label class="oy-l" for="il-iletisim">Başvuru bağlantısı ya da e-posta</label>
+          <input class="oy-in" id="il-iletisim" maxlength="200" inputmode="url" autocomplete="off">
+          <div class="oy-btns"><button class="oy-vazgec" type="button" id="il-vazgec">Vazgeç</button><button class="kl-paylas" type="submit" id="il-kaydet" disabled><span>Paylaş</span></button></div>
+          <p class="kl-durum" id="il-form-durum" role="status" hidden></p>
+        </form>
+        <p class="ag-not" id="il-not">İlanları mezunlar ve öğretim üyeleri paylaşır.</p>
+        <div class="ag-kartlar" id="il-liste"></div>
+        <p class="empty" id="il-bos" hidden>Henüz ilan yok.</p>
+      </div>
+      <div class="tpanel" id="tp-kulup" role="tabpanel" aria-labelledby="tb-kulup" hidden>
+        <section class="dr-serit" aria-label="Kulüp durumları"><ul class="dr-liste" id="dr-liste"></ul></section>
+        <button class="ag-kulubum" type="button" id="ag-kulubum" hidden><span class="pl-av" id="ag-kulubum-av" aria-hidden="true"></span><span class="pl-txt"><span class="ag-kulubum-e">Kulübüm</span><span class="pl-t" id="ag-kulubum-ad"></span><span class="pl-s" id="ag-kulubum-s"></span></span><svg class="mr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="oy-sure ak-sec" id="ak-sec" role="tablist" aria-label="Kulüpler görünümü" hidden><button type="button" role="tab" aria-selected="true" data-ak="akis">Akış</button><button type="button" role="tab" aria-selected="false" data-ak="liste">Kulüpler</button></div>
         <div class="ak-akis" id="ak-akis" hidden><div class="ak-liste" id="ak-liste"></div><p class="empty ak-bos" id="ak-bos" hidden>Üyesi olduğun kulüplerde henüz paylaşım yok.</p></div>
         <div class="ak-kulupler" id="ak-kulupler">
@@ -3311,23 +3507,103 @@ button.ot:active { transform: scale(.97); }
         <ul class="plist" id="kl-liste"></ul>
         </div>
       </div>
-      <div class="tpanel" id="tp-koy" role="tabpanel" aria-labelledby="tb-koy" hidden>
-        <div class="koy-wrap" id="koy-wrap">
-          <ul class="koy-grid" id="koy-grid" aria-label="Köyler">
-            <li class="koy-t" style="--kv: #0D9488; --kv2: #0F766E"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">NMK</span></li>
-            <li class="koy-t" style="--kv: #16A34A; --kv2: #15803D"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Çakılarası</span></li>
-            <li class="koy-t" style="--kv: #0284C7; --kv2: #0369A1"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Gökova</span></li>
-            <li class="koy-t" style="--kv: #D97706; --kv2: #B45309"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Bilimler Köyü</span></li>
-          </ul>
-        </div>
+      <div class="tpanel" id="tp-etk" role="tabpanel" aria-labelledby="tb-etk" hidden>
+        <button class="kl-olustur" type="button" id="et-olustur" aria-expanded="false" aria-controls="et-form" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Etkinlik ekle</span></button>
+        <form class="oy-form" id="et-form" hidden novalidate>
+          <label class="oy-l" for="et-baslik">Etkinlik adı</label>
+          <input class="oy-in" id="et-baslik" maxlength="80" autocomplete="off">
+          <div class="et-tarih"><label class="oy-l"><span>Tarih</span><input class="oy-in" id="et-gun" type="date"></label><label class="oy-l"><span>Saat</span><input class="oy-in" id="et-saat" type="time" value="14:00"></label></div>
+          <label class="oy-l" for="et-yer">Yer</label>
+          <input class="oy-in" id="et-yer" maxlength="60" placeholder="Salon ya da çevrimiçi" autocomplete="off">
+          <label class="oy-l" for="et-aciklama">Açıklama</label>
+          <textarea class="oy-in ag-metin" id="et-aciklama" maxlength="500" rows="3"></textarea>
+          <div class="oy-btns"><button class="oy-vazgec" type="button" id="et-vazgec">Vazgeç</button><button class="kl-paylas" type="submit" id="et-kaydet" disabled><span>Ekle</span></button></div>
+          <p class="kl-durum" id="et-form-durum" role="status" hidden></p>
+        </form>
+        <p class="ag-not" id="et-not" hidden>Etkinlik eklemek için önce ağ profilini oluştur.</p>
+        <div class="ag-kartlar" id="et-liste"></div>
+        <p class="empty" id="et-bos" hidden>Yaklaşan etkinlik yok.</p>
+        <details class="et-gecmis" id="et-gecmis" hidden><summary>Geçmiş etkinlikler <small id="et-gecmis-n"></small></summary><div class="ag-kartlar" id="et-gecmis-liste"></div></details>
       </div>
-      <div class="tpanel" id="tp-kisi" role="tabpanel" aria-labelledby="tb-kisi" hidden>
-        <p class="pnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Not: Doktora yapmış olanlar da matematikçilere dahil edilir.</span></p>
-        <div class="mopt">
-          <button class="mo-kart" type="button" id="go-kurumlar" style="--sc: #7C3AED"><span class="mo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8"/><path d="M3 20.5h18"/></svg></span><span class="mo-t">Kurum bazlı</span><span class="mo-s" id="mo-kurum-s"></span></button>
-          <button class="mo-kart" type="button" id="go-bireysel" style="--sc: #D97706"><span class="mo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v.5"/></svg></span><span class="mo-t">Bireysel</span><span class="mo-s" id="mo-bir-s"></span></button>
+    </div>
+  </section>
+
+  <section class="view" id="v-agprofil" hidden>
+    <div class="page">
+      <div class="ph"><span class="eyebrow">Mezun–Öğrenci Ağı</span><h2>Ağ profilim</h2></div>
+      <form class="oy-form ap-form" id="ap-form" novalidate>
+        <span class="oy-l" id="ap-durum-l">Durumun</span>
+        <div class="oy-sure ap-durum" id="ap-durum" role="radiogroup" aria-labelledby="ap-durum-l"><button type="button" role="radio" aria-checked="false" data-d="ogrenci">Öğrenci</button><button type="button" role="radio" aria-checked="false" data-d="mezun">Mezun</button><button type="button" role="radio" aria-checked="false" data-d="hoca">Öğretim üyesi</button></div>
+        <div class="ap-k" data-icin="ogrenci" hidden>
+          <span class="oy-l" id="ap-sinif-l">Sınıf</span>
+          <div class="ka-kat ap-sinif" id="ap-sinif" role="radiogroup" aria-labelledby="ap-sinif-l"><button type="button" role="radio" aria-checked="false" data-s="h">Hazırlık</button><button type="button" role="radio" aria-checked="false" data-s="1">1. sınıf</button><button type="button" role="radio" aria-checked="false" data-s="2">2. sınıf</button><button type="button" role="radio" aria-checked="false" data-s="3">3. sınıf</button><button type="button" role="radio" aria-checked="false" data-s="4">4. sınıf</button><button type="button" role="radio" aria-checked="false" data-s="yl">Yüksek lisans</button><button type="button" role="radio" aria-checked="false" data-s="dr">Doktora</button></div>
+          <label class="oy-l" for="ap-no">Öğrenci numarası <small>· yalnızca sen görürsün</small></label>
+          <input class="oy-in" id="ap-no" inputmode="numeric" maxlength="12" autocomplete="off">
         </div>
-      </div>
+        <div class="ap-k" data-icin="mezun" hidden>
+          <label class="oy-l" for="ap-yil">Mezuniyet yılı</label>
+          <input class="oy-in" id="ap-yil" inputmode="numeric" maxlength="4" autocomplete="off">
+          <label class="oy-l" for="ap-poz">Görevin</label>
+          <input class="oy-in" id="ap-poz" maxlength="60" autocomplete="organization-title">
+        </div>
+        <div class="ap-k" data-icin="hoca" hidden>
+          <label class="oy-l" for="ap-unvan">Ünvan</label>
+          <select class="oy-in" id="ap-unvan"><option>Prof. Dr.</option><option>Doç. Dr.</option><option>Dr. Öğr. Üyesi</option><option>Öğr. Gör.</option><option>Arş. Gör.</option></select>
+        </div>
+        <div class="ap-k" data-icin="mezun hoca" hidden>
+          <label class="oy-l" for="ap-kurum">Kurum</label>
+          <input class="oy-in" id="ap-kurum" maxlength="60" autocomplete="organization">
+        </div>
+        <label class="oy-l" for="ap-sehir">Şehir ya da ülke</label>
+        <input class="oy-in" id="ap-sehir" maxlength="60" autocomplete="address-level2">
+        <label class="ap-yd"><input type="checkbox" id="ap-yd"><span>Yurt dışındayım</span></label>
+        <label class="oy-l" for="ap-alan">İlgi ve uzmanlık alanların</label>
+        <textarea class="oy-in ag-metin" id="ap-alan" maxlength="160" rows="2"></textarea>
+        <div class="oy-btns"><button class="oy-vazgec ap-cik" type="button" id="ap-cik" hidden>Ağdan çık</button><button class="kl-paylas" type="submit" id="ap-kaydet" disabled><span>Kaydet</span></button></div>
+        <p class="kl-durum" id="ap-mesaj" role="status" hidden></p>
+      </form>
+      <p class="ag-not">Adın, durumun ve buraya yazdıkların Dizin'de herkese görünür.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-agkisi" hidden>
+    <div class="page">
+      <header class="agk-bas">
+        <span class="agk-bav" id="agk-av" aria-hidden="true"></span>
+        <div class="agk-bhd">
+          <span class="eyebrow" id="agk-ust">Öğrenci</span>
+          <h2 id="agk-ad">Ad Soyad</h2>
+          <p class="agk-alt" id="agk-alt"></p>
+          <div class="ag-etiketler" id="agk-etiket"></div>
+        </div>
+      </header>
+      <div class="agk-eylem" id="agk-eylem"></div>
+      <ul class="kl-kart agk-bilgi" id="agk-bilgi"></ul>
+      <p class="kl-durum" id="agk-durum" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-secim" hidden>
+    <div class="page">
+      <div class="ph"><span class="eyebrow">Mezunlar · yıllık seçim</span><h2>Mezun Yönetim Kurulu Seçimi</h2></div>
+      <div class="sc-simdi" id="sc-simdi"><span class="sc-simdi-e" id="sc-simdi-e">Şu an</span><b id="sc-simdi-t"></b><span id="sc-simdi-s"></span></div>
+      <ol class="sc-zaman" id="sc-zaman"></ol>
+      <section class="kl-sec" id="sc-kurul-k" hidden>
+        <h3 class="kl-bas" id="sc-kurul-h">Yönetim Kurulu</h3>
+        <ul class="kl-kart" id="sc-kurul"></ul>
+      </section>
+      <section class="kl-sec" id="sc-aday-k">
+        <div class="sc-aday-bas"><h3 class="kl-bas"><span id="sc-aday-b">Adaylar</span> <small id="sc-aday-n"></small></h3><button class="kl-olustur" type="button" id="sc-aday-ol" aria-expanded="false" aria-controls="sc-aday-form" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Aday ol</span></button></div>
+        <form class="oy-form" id="sc-aday-form" hidden novalidate>
+          <label class="oy-l" for="sc-not">Kısa bir not <small>· isteğe bağlı</small></label>
+          <textarea class="oy-in ag-metin" id="sc-not" maxlength="280" rows="3"></textarea>
+          <div class="oy-btns"><button class="oy-vazgec" type="button" id="sc-vazgec">Vazgeç</button><button class="kl-paylas" type="submit" id="sc-kaydet"><span>Adaylığımı açıkla</span></button></div>
+        </form>
+        <ul class="kl-kart" id="sc-adaylar"></ul>
+        <p class="empty" id="sc-aday-bos" hidden>Henüz aday yok.</p>
+        <p class="kl-durum" id="sc-mesaj" role="status" hidden></p>
+      </section>
+      <p class="pnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Yalnızca mezunlar aday olabilir ve oy verebilir. En çok oy alan 5 aday Mezun Yönetim Kurulu'nu oluşturur; en çok oy alan aday Başkan olur. Oylar gizlidir: kimin kime oy verdiği görünmez, sonuçlar 8 Ekim'de açıklanır.</span></p>
     </div>
   </section>
 
@@ -4657,7 +4933,7 @@ button.ot:active { transform: scale(.97); }
 <nav class="alt-bar topic-chip" id="alt-bar" aria-label="Bölümler">
   <button type="button" class="ab" id="go-ana" data-ab="ana" aria-label="Ana sayfa"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.8l8.5 7.2"/><path d="M5.8 9.3V20h4.4v-5.6h3.6V20h4.4V9.3"/></svg></span></button>
   <button type="button" class="ab" id="go-mesajlar" data-ab="mesaj" aria-label="Mesajlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8 8 0 0 1-11.6 7.2L3.5 20.5l1.3-4.6A8 8 0 1 1 20.5 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></span><span class="ab-rozet" id="mesaj-rozet" hidden></span><span class="ab-rozet turuncu" id="grup-rozet" hidden></span></button>
-  <button type="button" class="ab" id="go-e" data-ab="e" aria-label="Kulüpler, köyler ve matematikçiler"><span class="ab-ic"><span class="e-sym" aria-hidden="true">e</span></span></button>
+  <button type="button" class="ab" id="go-e" data-ab="e" aria-label="Mezun–öğrenci ağı"><span class="ab-ic"><span class="e-sym" aria-hidden="true">e</span></span></button>
   <button type="button" class="ab" id="go-eglence" data-ab="oyun" aria-label="Oyunlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 6.8h8.8a5.2 5.2 0 0 1 5.1 4.2l.85 4.5a2.7 2.7 0 0 1-4.6 2.3l-2.3-2.4H8.55l-2.3 2.4a2.7 2.7 0 0 1-4.6-2.3l.85-4.5a5.2 5.2 0 0 1 5.1-4.2z"/><path d="M7.9 9.7v3.4M6.2 11.4h3.4"/><circle cx="15.6" cy="10.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="12.6" r="1.1" fill="currentColor" stroke="none"/></svg></span></button>
   <button type="button" class="ab" id="go-ayarlar" data-ab="ayar" aria-label="Ayarlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.64L10.02 1.79A10.4 10.4 0 0 1 13.98 1.79L14.25 4.64A7.7 7.7 0 0 1 15.61 5.20L17.82 3.38A10.4 10.4 0 0 1 20.62 6.18L18.80 8.39A7.7 7.7 0 0 1 19.36 9.75L22.21 10.02A10.4 10.4 0 0 1 22.21 13.98L19.36 14.25A7.7 7.7 0 0 1 18.80 15.61L20.62 17.82A10.4 10.4 0 0 1 17.82 20.62L15.61 18.80A7.7 7.7 0 0 1 14.25 19.36L13.98 22.21A10.4 10.4 0 0 1 10.02 22.21L9.75 19.36A7.7 7.7 0 0 1 8.39 18.80L6.18 20.62A10.4 10.4 0 0 1 3.38 17.82L5.20 15.61A7.7 7.7 0 0 1 4.64 14.25L1.79 13.98A10.4 10.4 0 0 1 1.79 10.02L4.64 9.75A7.7 7.7 0 0 1 5.20 8.39L3.38 6.18A10.4 10.4 0 0 1 6.18 3.38L8.39 5.20A7.7 7.7 0 0 1 9.75 4.64Z"/><circle cx="12" cy="12" r="3.6"/></svg></span></button>
 </nav>
@@ -7144,6 +7420,9 @@ var BGX = (function () {
     mat: document.getElementById('v-mat'),
     msub: document.getElementById('v-msub'),
     top: document.getElementById('v-top'),
+    agprofil: document.getElementById('v-agprofil'),
+    agkisi: document.getElementById('v-agkisi'),
+    secim: document.getElementById('v-secim'),
     kulup: document.getElementById('v-kulup'),
     kisi: document.getElementById('v-kisi'),
     kurumlar: document.getElementById('v-kurumlar'),
@@ -7758,7 +8037,7 @@ var BGX = (function () {
     if (name !== 'home' && !konuPick.hidden) setPicker(false);
     document.body.classList.toggle('on-home', menu);
     var inAyar = name === 'ayarlar' || name === 'tema' || name === 'ozel' || name === 'veri' || name === 'bildirim' || name === 'sosyal' || name === 'tesekkur' || name === 'kullanicilar' || name === 'veliekle' || name === 'cocuklar' || name === 'analiz';
-    var inE = name === 'top' || name === 'kulup' || name === 'kisi' || name === 'kurumlar' || name === 'mliste' || name === 'grup';
+    var inE = !!E_VIEWS[name];
     document.body.classList.toggle('in-e', inE);
     document.body.classList.toggle('in-ayar', inAyar);
     document.body.classList.toggle('in-oyun', name === 'eglence' || name === 'hedef24' || name === 'ib-harita' || name === 'ib-oyun');
@@ -7771,6 +8050,7 @@ var BGX = (function () {
     if (name === 'ozel') { renderOzel(); bgSirala(false); bgOylariGetir(); }
     if (name === 'kulup' && typeof Kulup !== 'undefined') { Kulup.render(); if (typeof Oylama !== 'undefined' && Oylama) Oylama.tazele(); if (typeof TalepForm !== 'undefined' && TalepForm) TalepForm.tazele(); }
     if (name === 'top' && tabThumb) tabThumb(true);
+    if (typeof Ag !== 'undefined' && Ag) Ag.goster(name);
     if (name === 'veri') VT.refresh();
     if (name === 'eglence' && typeof Hedef24 !== 'undefined' && Hedef24) Hedef24.ozet();
     if (name === 'eglence' && typeof IslemBaba !== 'undefined' && IslemBaba) IslemBaba.ozet();
@@ -8712,7 +8992,7 @@ var BGX = (function () {
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !konuPick.hidden && current === 'home') { setPicker(false); try { topicChip.focus({ preventScroll: true }); } catch (x) {} } });
   var AYAR_VIEWS = { ayarlar: 1, tema: 1, ozel: 1, veri: 1, bildirim: 1, sosyal: 1, tesekkur: 1, kullanicilar: 1, veliekle: 1, cocuklar: 1, analiz: 1 };
-  var E_VIEWS = { top: 1, kulup: 1, kisi: 1, kurumlar: 1, mliste: 1, grup: 1 };
+  var E_VIEWS = { top: 1, kulup: 1, kisi: 1, kurumlar: 1, mliste: 1, grup: 1, agprofil: 1, agkisi: 1, secim: 1 };
   /* Alt çubuk: her ikon bir bölümün kök sayfasını açar (yığın: ana ekran > bölüm). Bulunulan bölümün ikonuna basınca bölümün köküne dönülür. */
   function gecmisSirasi() { var s = null; try { s = history.state; } catch (e) {} return s && typeof s.mc === 'number' ? s.mc + (s.ov ? 1 : 0) : 0; }
   function bolumeGec(kok) {
@@ -8721,7 +9001,7 @@ var BGX = (function () {
     if (current === kok && stack.length <= 2) { if (katman) { katman.kapat(); return; } var v = views[kok]; if (v && v.scrollTop > 0) { try { v.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { v.scrollTop = 0; } } return; }
     if (katman) { var k = katman; katman = null; k.kapat(); }
     var yap = function () {
-      var kk = kok === 'top' && typeof Kulup !== 'undefined' && Kulup ? Kulup.benim() : null;
+      var kk = null;
       if (kok === 'home') stack = [{ name: 'home' }];
       else if (kk) { Kulup.ac(kk); stack = [{ name: 'home' }, { name: 'top' }, { name: 'kulup' }]; }
       else stack = [{ name: 'home' }, { name: kok }];
@@ -9649,7 +9929,7 @@ var BGX = (function () {
       tabs.forEach(function (t, k) {
         var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
         var pnl = document.getElementById(t.getAttribute('aria-controls')); pnl.hidden = !on;
-        if (on) { pnl.classList.remove('from-right', 'from-left'); void pnl.offsetWidth; if (!(pnl.id === 'tp-koy' && koyFx())) pnl.classList.add(dir); }
+        if (on) { pnl.classList.remove('from-right', 'from-left'); void pnl.offsetWidth; pnl.classList.add(dir); if (typeof Ag !== 'undefined' && Ag) Ag.sekme(pnl.id); }
       });
       cur = i;
       thumb();
@@ -11114,14 +11394,10 @@ var BGX = (function () {
     var vEl = el('v-kisi'), avEl = el('ks-av'), adEl = el('ks-ad'), cur = null;
     var I_UNI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8"/><path d="M3 20.5h18"/></svg>', I_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5v-.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v.5"/></svg>', CHEV = '<svg class="mr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
     function sayi(n, s) { return n + ' ' + s; }
-    el('mo-kurum-s').textContent = sayi(MAT.kurumlar.length, 'kurum');
-    el('mo-bir-s').textContent = sayi(MAT.bireysel.kisiler.length, 'matematikçi');
     /* Kurumlar */
     var kl = el('kurum-liste');
     function kurumCiz() {
     kl.textContent = '';
-    el('mo-kurum-s').textContent = sayi(MAT.kurumlar.length, 'kurum');
-    el('mo-bir-s').textContent = sayi(MAT.bireysel.kisiler.length, 'matematikçi');
     MAT.kurumlar.forEach(function (g) {
       var li = document.createElement('li');
       li.innerHTML = '<button class="pl-row pl-btn" type="button"><span class="pl-av kurum" aria-hidden="true">' + I_UNI + '</span><span class="pl-txt"><span class="pl-t"></span><span class="pl-s"></span></span>' + CHEV + '</button>';
@@ -11157,8 +11433,6 @@ var BGX = (function () {
       satirlar();
     }
     ara.addEventListener('input', satirlar);
-    el('go-kurumlar').addEventListener('click', function () { nav('kurumlar'); });
-    el('go-bireysel').addEventListener('click', function () { grupAc(MAT.bireysel, true); nav('mliste'); });
     kl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-kurum]'); if (!b) return;
       var g = MAT.kurumlar.filter(function (x) { return x.id === b.getAttribute('data-kurum'); })[0]; if (!g) return;
@@ -11215,7 +11489,9 @@ var BGX = (function () {
         el('ml-say').textContent = sayi(grup.kisiler.length, bir ? 'matematikçi' : 'hoca'); satirlar();
       }
     }
-    return { open: function (id) { var p = KISI_IDX[id]; if (p) { doldur(p); nav('kisi'); } }, dinamik: dinamik, kurumlar: function () { return MAT.kurumlar.map(function (g) { return g.ad; }); } };
+    /* Dizin için bütün matematikçiler (örnek profiller ve hoca profili olan matematikçiler) */
+    function hepsi() { var o = []; function ek(g) { g.kisiler.forEach(function (p) { o.push({ id: p.id, ad: p.ad, unvan: p.unvan, gorev: p.gorev || '', renk: p.renk, dyn: !!p.dyn, kurum: g === MAT.bireysel ? '' : g.ad }); }); } MAT.kurumlar.forEach(ek); ek(MAT.bireysel); return o; }
+    return { open: function (id) { var p = KISI_IDX[id]; if (p) { doldur(p); nav('kisi'); } }, dinamik: dinamik, hepsi: hepsi, kurumlar: function () { return MAT.kurumlar.map(function (g) { return g.ad; }); } };
   })();
   /* Hoca profili: matematikçi olan kişi üniversite ya da bireysel seçer; Matematikçiler bölümünde orada görünür */
   var Hoca = (function () {
@@ -11228,6 +11504,7 @@ var BGX = (function () {
       Hesap.adlar(arr.map(function (h) { return h.uid; })).then(function (ps) {
         arr.forEach(function (h) { h.ad = (ps[h.uid] && ps[h.uid].name) || 'Adsız'; });
         if (Kisi && Kisi.dinamik) Kisi.dinamik(arr);
+        if (typeof Ag !== 'undefined' && Ag) Ag.tazele();
       });
     }
     function benim() { return profiller.filter(function (h) { return h.uid === uid; })[0] || null; }
@@ -11874,15 +12151,15 @@ var BGX = (function () {
       liste(ul, null, o);
     }
     function davetEt(id) {
-      if (!db || !uid || id === uid) return;
+      if (!db || !uid || id === uid) return Promise.reject();
       var gel = gelen.filter(function (x) { return x.k === id; })[0];
-      if (gel) { kabulEt(gel.id); return; }
-      db.doc('baglanti_davet/' + uid + '_' + id).set({ k: uid, h: id, t: Date.now() }).then(function () { msMesaj(ad(id) + ' kişisine davet gönderildi.'); }, function () { msMesaj('Davet gönderilemedi.', true); });
+      if (gel) return kabulEt(gel.id);
+      return db.doc('baglanti_davet/' + uid + '_' + id).set({ k: uid, h: id, t: Date.now() }).then(function () { msMesaj(ad(id) + ' kişisine davet gönderildi.'); }, function (e) { msMesaj('Davet gönderilemedi.', true); throw e; });
     }
     function kabulEt(davetId) {
-      var x = gelen.filter(function (y) { return y.id === davetId; })[0]; if (!x || !db) return;
+      var x = gelen.filter(function (y) { return y.id === davetId; })[0]; if (!x || !db) return Promise.reject();
       var u = [x.k, uid].sort();
-      db.doc('baglanti/' + u[0] + '_' + u[1]).set({ u: u, t: Date.now() }).then(function () {
+      return db.doc('baglanti/' + u[0] + '_' + u[1]).set({ u: u, t: Date.now() }).then(function () {
         db.doc('baglanti_davet/' + x.id).delete().catch(function () {});
         var ters = giden.filter(function (y) { return y.h === x.k; })[0]; if (ters) db.doc('baglanti_davet/' + ters.id).delete().catch(function () {});
         msMesaj(ad(x.k) + ' ile bağlantı kuruldu. Artık mesajlaşabilirsiniz.');
@@ -11890,8 +12167,8 @@ var BGX = (function () {
     }
     function tikla(e) {
       var b = e.target.closest('[data-davet],[data-kabul],[data-red],[data-geri],[data-sohbet],[data-kaldir]'); if (!b || !db) return;
-      if (b.hasAttribute('data-davet')) { b.disabled = true; davetEt(b.getAttribute('data-davet')); return; }
-      if (b.hasAttribute('data-kabul')) { b.disabled = true; kabulEt(b.getAttribute('data-kabul')); return; }
+      if (b.hasAttribute('data-davet')) { b.disabled = true; davetEt(b.getAttribute('data-davet')).catch(function () { b.disabled = false; }); return; }
+      if (b.hasAttribute('data-kabul')) { b.disabled = true; kabulEt(b.getAttribute('data-kabul')).catch(function () { b.disabled = false; }); return; }
       if (b.hasAttribute('data-sohbet')) { shAc(b.getAttribute('data-sohbet')); return; }
       if (b.hasAttribute('data-red') || b.hasAttribute('data-geri')) {
         var id = b.getAttribute(b.hasAttribute('data-red') ? 'data-red' : 'data-geri'), red = b.hasAttribute('data-red'); b.disabled = true;
@@ -11998,10 +12275,16 @@ var BGX = (function () {
     function ciz() {
       bagla(); evCiz(); mesajlarCiz(); profilCiz();
       if (!acik && (current === 'mesajlar' || current === 'sohbet')) goRoot();
+      if (typeof Ag !== 'undefined' && Ag) Ag.baglantilar();
     }
     Hesap.dinle(ciz); ciz();
     return {
       renk: renk,
+      /* Mezun–öğrenci ağı için: bağlantı durumu ('bagli', 'gelen', 'giden', ''), davet ya da kabul, sohbet */
+      acik: function () { return acik; },
+      baglantiDurumu: function (u) { return acik && uid && u && u !== uid ? durumu(u) : ''; },
+      davet: function (u) { return davetEt(u); },
+      sohbetAc: function (u) { if (acik && uid && u) shAc(cift(uid, u)); },
       okundu: function (k) { return okundu[k] || 0; },
       okunduYaz: okunduYaz,
       rozet: function () { evCiz(); },
@@ -12485,6 +12768,557 @@ var BGX = (function () {
     setInterval(function () { if (current === 'home' && document.body.classList.contains('ev-m-akis')) zamanlar(); }, 60000);
     tazele();
     return { tazele: tazele, ciz: ciz };
+  })();
+  /* Mezun–öğrenci ağı (e bölümü): Dizin, İlanlar, Kulüpler, Etkinlikler ve Mezun Yönetim Kurulu seçimi.
+     ag_profil/<kişi> { durum: ogrenci | mezun | hoca, sinif, yil, kurum, poz, unvan, sehir, yd, alan, t }: Dizin'de herkese görünür.
+     ag_ozel/<kişi> { no }: öğrenci numarası, yalnızca kişinin kendisine.
+     ilan/<id> { baslik, kurum, yer, tur, aciklama, iletisim, u, t }: mezunlar ve öğretim üyeleri paylaşır.
+     etkinlik/<id> { baslik, tarih, yer, aciklama, u, t }; katılanlar etkinlik/<id>/k/<kişi>.
+     secim/<yıl>/aday/<kişi> { n, not, t }; gizli oy secim/<yıl>/oy/<kişi> { a, t } adayın sayısıyla birlikte yazılır. */
+  var Ag = (function () {
+    function el(id) { return document.getElementById(id); }
+    var db = null, uid = null, acik = false, abone = [], profiller = {}, pY = false, ozelNo = '', ilanlar = [], etkinlikler = [], katilim = {}, katAbone = {}, adlar = {};
+    var adaylar = {}, adayAbone = {}, oyum = null, oyAbone = null, oyYil = null, agKisi = null;
+    var DURUM_AD = { ogrenci: 'Öğrenci', mezun: 'Mezun', hoca: 'Öğretim üyesi' };
+    var SINIF_AD = { h: 'Hazırlık', '1': '1. sınıf', '2': '2. sınıf', '3': '3. sınıf', '4': '4. sınıf', yl: 'Yüksek lisans', dr: 'Doktora' };
+    var TUR_AD = { staj: 'Staj', tam: 'Tam zamanlı', yari: 'Yarı zamanlı', akademik: 'Akademik' };
+    var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    var AY_K = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    var GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    var CHEV = '<svg class="mr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    function renk(u) { return typeof Mesaj !== 'undefined' && Mesaj ? Mesaj.renk(u) : '#2563EB'; }
+    function s(v, n) { return typeof v === 'string' && v.length <= n ? v.trim() : ''; }
+    function ad(u) { if (u === uid) { var f = window.__FB && window.__FB.kullanici ? window.__FB.kullanici() : null; if (f && f.ad) return f.ad; } return adlar[u] || ''; }
+    function adGetir(ids) {
+      var need = ids.filter(function (u, i) { return u && !adlar[u] && ids.indexOf(u) === i; }); if (!need.length) return;
+      need.forEach(function (u) { adlar[u] = adlar[u] || ''; });
+      Hesap.adlar(need).then(function (ps) { var y = false; need.forEach(function (u) { if (ps[u] && ps[u].name) { adlar[u] = ps[u].name; y = true; } }); if (y) ciz(); });
+    }
+    function once(t) {
+      var sn = (Date.now() - t) / 1000;
+      if (sn < 60) return 'az önce'; if (sn < 3600) return Math.floor(sn / 60) + ' dk önce'; if (sn < 86400) return Math.floor(sn / 3600) + ' sa önce';
+      if (sn < 7 * 86400) return Math.floor(sn / 86400) + ' gün önce'; if (sn < 35 * 86400) return Math.floor(sn / 604800) + ' hafta önce';
+      var d = new Date(t); return d.getDate() + ' ' + AY_K[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    function mesajK(id, m, err) { var d = el(id); if (!d) return; d.textContent = m || ''; d.hidden = !m; d.classList.toggle('hata', !!err); }
+    /* ---- profiller ---- */
+    function gecerliP(b) {
+      if (!b || !DURUM_AD[b.durum]) return null;
+      var y = typeof b.yil === 'number' && b.yil >= 1950 && b.yil <= 2100 ? b.yil : 0;
+      return { durum: b.durum, sinif: SINIF_AD[b.sinif] ? b.sinif : '', yil: y, kurum: s(b.kurum, 60), poz: s(b.poz, 60), unvan: s(b.unvan, 60), sehir: s(b.sehir, 60), yd: b.yd === true, alan: s(b.alan, 160), t: typeof b.t === 'number' ? b.t : 0 };
+    }
+    function benimP() { return uid ? profiller[uid] || null : null; }
+    function profilAlt(p) {
+      if (!p) return '';
+      if (p.durum === 'ogrenci') return [SINIF_AD[p.sinif], p.alan].filter(Boolean).join(' · ');
+      if (p.durum === 'mezun') return [p.yil ? p.yil + ' mezunu' : 'Mezun', [p.poz, p.kurum].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+      return [p.unvan, p.kurum].filter(Boolean).join(' · ');
+    }
+    /* ---- seçim takvimi (Türkiye saati) ---- */
+    var TR = 3 * 3600000;
+    function trTarih(y, m, g) { return Date.UTC(y, m - 1, g) - TR; }
+    function secimDurumu() {
+      var n = Date.now(), y = new Date(n + TR).getUTCFullYear();
+      if (n < trTarih(y, 9, 1)) return { faz: 'once', yil: y, kurul: y - 1 };
+      if (n < trTarih(y, 10, 1)) return { faz: 'aday', yil: y, kurul: y - 1 };
+      if (n < trTarih(y, 10, 8)) return { faz: 'oy', yil: y, kurul: y - 1 };
+      return { faz: 'sonuc', yil: y, kurul: y };
+    }
+    function adayListe(y) {
+      var o = adaylar[y] || {};
+      return Object.keys(o).map(function (u) { return { u: u, n: o[u].n, not: o[u].not, t: o[u].t }; }).sort(function (a, b) { return (b.n - a.n) || (a.t - b.t); });
+    }
+    function kurul(y) { return adayListe(y).filter(function (a) { return a.n > 0; }).slice(0, 5); }
+    function kurulRolu(u) { var k = kurul(secimDurumu().kurul), i = -1; k.forEach(function (a, j) { if (a.u === u) i = j; }); return i < 0 ? '' : i === 0 ? 'baskan' : 'uye'; }
+    /* ---- abonelikler ---- */
+    function kapat() {
+      abone.forEach(function (f) { try { f(); } catch (e) {} }); abone = [];
+      Object.keys(katAbone).forEach(function (k) { try { katAbone[k](); } catch (e) {} }); katAbone = {}; katilim = {};
+      Object.keys(adayAbone).forEach(function (k) { try { adayAbone[k](); } catch (e) {} }); adayAbone = {}; adaylar = {};
+      if (oyAbone) { try { oyAbone(); } catch (e) {} } oyAbone = null; oyum = null; oyYil = null;
+      profiller = {}; pY = false; ozelNo = ''; ilanlar = []; etkinlikler = [];
+    }
+    function bagla() {
+      var d2 = Hesap.db(), u2 = Hesap.uid(), a2 = Hesap.durum() === 'hazir' && !!MESAJ_ROL[Hesap.rol()];
+      if (d2 !== db || u2 !== uid || a2 !== acik) {
+        kapat(); db = d2; uid = u2; acik = a2;
+        if (acik && db && uid) {
+          abone.push(db.collection('ag_profil').limit(2000).onSnapshot(function (q) {
+            var o = {}; q.docs.forEach(function (d) { var p = gecerliP(d.data()); if (p) o[d.id] = p; });
+            profiller = o; pY = true; adGetir(Object.keys(o)); ciz();
+          }, function () { pY = true; ciz(); }));
+          abone.push(db.doc('ag_ozel/' + uid).onSnapshot(function (sn) { var b = sn.exists ? sn.data() || {} : {}; ozelNo = typeof b.no === 'string' ? b.no : ''; }, function () {}));
+          abone.push(db.collection('ilan').orderBy('t', 'desc').limit(100).onSnapshot(function (q) {
+            var o = []; q.docs.forEach(function (d) {
+              var b = d.data() || {}; if (!TUR_AD[b.tur] || !s(b.baslik, 80) || typeof b.u !== 'string' || typeof b.t !== 'number') return;
+              o.push({ id: d.id, baslik: s(b.baslik, 80), kurum: s(b.kurum, 60), yer: s(b.yer, 60), tur: b.tur, aciklama: s(b.aciklama, 1000), iletisim: s(b.iletisim, 200), u: b.u, t: b.t });
+            });
+            ilanlar = o; adGetir(o.map(function (x) { return x.u; })); ilanCiz();
+          }, function () { ilanlar = []; ilanCiz(); }));
+          abone.push(db.collection('etkinlik').orderBy('tarih', 'asc').limit(300).onSnapshot(function (q) {
+            var o = []; q.docs.forEach(function (d) {
+              var b = d.data() || {}; if (!s(b.baslik, 80) || typeof b.tarih !== 'number' || typeof b.u !== 'string') return;
+              o.push({ id: d.id, baslik: s(b.baslik, 80), tarih: b.tarih, yer: s(b.yer, 60), aciklama: s(b.aciklama, 500), u: b.u, t: typeof b.t === 'number' ? b.t : 0 });
+            });
+            etkinlikler = o; katilimBagla(); etkCiz();
+          }, function () { etkinlikler = []; etkCiz(); }));
+        }
+      }
+      if (acik && db && uid) secimBagla();
+    }
+    function katilimBagla() {
+      var simdi = Date.now(), v = {};
+      etkinlikler.filter(function (e) { return e.tarih >= simdi - 6 * 3600000; }).slice(0, 30).forEach(function (e) {
+        v[e.id] = 1; if (katAbone[e.id]) return;
+        katAbone[e.id] = db.collection('etkinlik/' + e.id + '/k').limit(1000).onSnapshot(function (q) { katilim[e.id] = q.docs.map(function (d) { return d.id; }); etkCiz(); }, function () { katilim[e.id] = []; });
+      });
+      Object.keys(katAbone).forEach(function (k) { if (!v[k]) { try { katAbone[k](); } catch (e) {} delete katAbone[k]; delete katilim[k]; } });
+    }
+    function secimBagla() {
+      var sd = secimDurumu(), v = {};
+      [sd.yil, sd.kurul].forEach(function (y) {
+        v[y] = 1; if (adayAbone[y]) return;
+        adayAbone[y] = db.collection('secim/' + y + '/aday').limit(500).onSnapshot(function (q) {
+          var o = {}; q.docs.forEach(function (d) { var b = d.data() || {}; if (typeof b.n === 'number' && b.n >= 0) o[d.id] = { n: b.n, not: s(b.not, 280), t: typeof b.t === 'number' ? b.t : 0 }; });
+          adaylar[y] = o; adGetir(Object.keys(o)); ciz();
+        }, function () { adaylar[y] = {}; ciz(); });
+      });
+      Object.keys(adayAbone).forEach(function (y) { if (!v[y]) { try { adayAbone[y](); } catch (e) {} delete adayAbone[y]; delete adaylar[y]; } });
+      if (oyYil !== sd.yil) {
+        if (oyAbone) { try { oyAbone(); } catch (e) {} } oyum = null; oyYil = sd.yil;
+        oyAbone = db.doc('secim/' + sd.yil + '/oy/' + uid).onSnapshot(function (sn) { var b = sn.exists ? sn.data() || {} : null; oyum = b && typeof b.a === 'string' ? b.a : null; ciz(); }, function () { oyum = null; });
+      }
+    }
+    /* ---- üst kartlar: ağ profilim, seçim, kulübüm ---- */
+    var SC_LS = 'matematik-cepte-secim-gor-v1';
+    function secimBekleyen() {
+      var p = benimP(), sd = secimDurumu(); if (!p || p.durum !== 'mezun') return '';
+      if (sd.faz === 'aday' && !(adaylar[sd.yil] || {})[uid]) return sd.yil + ':aday';
+      if (sd.faz === 'oy' && !oyum && adayListe(sd.yil).length) return sd.yil + ':oy';
+      return '';
+    }
+    function gorulduMu(k) { try { return localStorage.getItem(SC_LS + ':' + uid) === k; } catch (e) { return false; } }
+    function ustCiz() {
+      var p = benimP(), av = el('ag-ben-av');
+      el('ag-ben-t').textContent = p ? 'Ağ profilim' : 'Ağ profilini oluştur';
+      el('ag-ben-s').textContent = p ? (p.durum === 'mezun' && p.yil ? profilAlt(p) : [DURUM_AD[p.durum], profilAlt(p)].filter(Boolean).join(' · ')) : 'Öğrenci, mezun ya da öğretim üyesi olduğunu seç';
+      el('ag-ben-nokta').hidden = !!p || !acik;
+      av.style.setProperty('--av', uid ? renk(uid) : '#2563EB');
+      if (p && ad(uid)) av.textContent = basHarf(ad(uid));
+      el('ag-ben').hidden = !acik;
+      var sd = secimDurumu(), st = el('ag-secim-s');
+      st.textContent = sd.faz === 'once' ? 'Sıradaki seçim: adaylık 1 Eylül ' + sd.yil + '’de başlar' : sd.faz === 'aday' ? 'Adaylık süreci · 1 Ekim’e kadar' : sd.faz === 'oy' ? 'Oylama sürüyor · 8 Ekim 00:00’a kadar' : sd.yil + ' sonuçları açıklandı';
+      var bk = secimBekleyen(), nokta = !!bk && !gorulduMu(bk);
+      el('ag-secim-nokta').hidden = !nokta;
+      var e = el('go-e'); if (e) { var dt = e.querySelector('.ab-nokta'); if (!dt) { dt = document.createElement('span'); dt.className = 'ab-nokta'; dt.setAttribute('aria-hidden', 'true'); e.appendChild(dt); } dt.hidden = !nokta; }
+      /* kulübüm */
+      var kk = typeof Kulup !== 'undefined' && Kulup ? Kulup.benim() : null, kb = el('ag-kulubum');
+      kb.hidden = !kk;
+      if (kk) {
+        var ki = KULUP_INFO[kk], kav = el('ag-kulubum-av'); kulupAvKoy(kav, kk); kav.style.setProperty('--av', ki.renk);
+        el('ag-kulubum-ad').textContent = ki.ad; el('ag-kulubum-s').textContent = Hesap.uyeSayisi(kk) + ' üye'; kb.setAttribute('data-kulup', kk);
+      }
+    }
+    el('ag-ben').addEventListener('click', function () { profilAc(); });
+    el('ag-secim').addEventListener('click', function () { nav('secim'); });
+    el('ag-kulubum').addEventListener('click', function () { var k = this.getAttribute('data-kulup'); if (k && KULUP_INFO[k] && typeof Kulup !== 'undefined') Kulup.go(k); });
+    /* ---- Dizin ---- */
+    var dzF = '', dzAra = el('dz-ara');
+    function kisiler() {
+      var o = [], gor = {};
+      Object.keys(profiller).forEach(function (u) { gor[u] = 1; o.push({ u: u, ad: ad(u), p: profiller[u] }); });
+      (typeof Kisi !== 'undefined' && Kisi && Kisi.hepsi ? Kisi.hepsi() : []).forEach(function (m) {
+        if (!m.dyn || gor[m.id]) return;
+        gor[m.id] = 1; o.push({ u: m.id, ad: m.ad, p: { durum: 'hoca', unvan: m.unvan || '', kurum: m.kurum || '', alan: '', sehir: '', yd: false } });
+      });
+      return o.sort(function (a, b) { if ((a.u === uid) !== (b.u === uid)) return a.u === uid ? -1 : 1; return (a.ad || '~').localeCompare(b.ad || '~', 'tr'); });
+    }
+    function eslesir(k, q) {
+      if (dzF === 'yd' ? !k.p.yd : dzF && k.p.durum !== dzF) return false;
+      if (!q) return true;
+      var h = [k.ad, k.p.kurum, k.p.poz, k.p.unvan, k.p.alan, k.p.sehir, k.p.yil ? String(k.p.yil) : '', SINIF_AD[k.p.sinif], DURUM_AD[k.p.durum]].join(' ').toLocaleLowerCase('tr-TR');
+      return q.split(/\s+/).every(function (w) { return h.indexOf(w) >= 0; });
+    }
+    function etiketler(kap, k) {
+      kap.textContent = '';
+      function ek(t, c) { var x = document.createElement('span'); x.className = 'ag-etiket ' + c; x.textContent = t; kap.appendChild(x); }
+      ek(DURUM_AD[k.p.durum], 'e-' + k.p.durum);
+      if (k.p.yd) ek(k.p.sehir ? 'Yurt dışı · ' + k.p.sehir : 'Yurt dışı', 'e-yd');
+      var kr = k.u ? kurulRolu(k.u) : ''; if (kr) ek(kr === 'baskan' ? 'Yönetim Kurulu Başkanı' : 'Yönetim Kurulu', 'e-kurul');
+    }
+    function eylem(kap, u, buyuk) {
+      kap.textContent = '';
+      if (!u) return;
+      var b;
+      if (u === uid) {
+        if (!buyuk) { b = document.createElement('span'); b.className = 'ms-etiket'; b.textContent = 'Sen'; kap.appendChild(b); return; }
+        b = document.createElement('button'); b.type = 'button'; b.className = 'kt-onay ag-b'; b.setAttribute('data-duzenle', '1'); b.textContent = 'Profilini düzenle'; kap.appendChild(b); return;
+      }
+      if (typeof Mesaj === 'undefined' || !Mesaj || !Mesaj.acik()) return;
+      var dr = Mesaj.baglantiDurumu(u);
+      if (dr === 'giden') { b = document.createElement('span'); b.className = 'ms-etiket'; b.textContent = 'Davet gönderildi'; kap.appendChild(b); return; }
+      b = document.createElement('button'); b.type = 'button'; b.className = 'kt-onay ag-b' + (dr === 'bagli' ? ' ikincil' : '');
+      if (dr === 'bagli') { b.setAttribute('data-mesaj', u); b.textContent = 'Mesaj'; }
+      else { b.setAttribute('data-baglan', u); b.textContent = dr === 'gelen' ? 'Kabul et' : 'Bağlan'; }
+      b.setAttribute('aria-label', (ad(u) || 'Kişi') + ': ' + b.textContent);
+      kap.appendChild(b);
+    }
+    function dizinCiz() {
+      var ul = el('dz-liste'), q = dzAra.value.trim().toLocaleLowerCase('tr-TR'), hepsi = kisiler(), o = hepsi.filter(function (k) { return eslesir(k, q); });
+      var odak = ul.contains(document.activeElement) ? document.activeElement.getAttribute('data-anahtar') : null;
+      ul.textContent = '';
+      o.slice(0, 200).forEach(function (k) {
+        var li = document.createElement('li'), row = document.createElement('div'), an = k.u;
+        row.className = 'ag-row';
+        row.innerHTML = '<button class="pl-btn ag-row-b" type="button"><span class="pl-av" aria-hidden="true"></span><span class="pl-txt"><span class="pl-t"></span><span class="pl-s"></span><span class="ag-etiketler"></span></span></button><span class="ag-row-e"></span>';
+        var bt = row.firstChild; bt.setAttribute('data-anahtar', 'r:' + an);
+        bt.setAttribute('data-kisi', k.u);
+        var av = bt.querySelector('.pl-av'); av.style.setProperty('--av', renk(k.u)); av.textContent = k.ad ? basHarf(k.ad) : '';
+        bt.querySelector('.pl-t').textContent = k.ad || '…';
+        var alt = profilAlt(k.p); bt.querySelector('.pl-s').textContent = alt; bt.querySelector('.pl-s').hidden = !alt;
+        etiketler(bt.querySelector('.ag-etiketler'), k);
+        eylem(row.querySelector('.ag-row-e'), k.u, false);
+        var eb = row.querySelector('.ag-row-e button'); if (eb) eb.setAttribute('data-anahtar', 'e:' + an);
+        li.appendChild(row); ul.appendChild(li);
+      });
+      ul.hidden = !o.length; el('dz-bos').hidden = !!o.length || (acik && !pY);
+      el('dz-bos').textContent = !acik ? 'Dizini görmek için giriş yap.' : (q || dzF) ? 'Bu aramayla eşleşen kimse yok.' : 'Henüz kimse ağ profili oluşturmadı.';
+      var n = { ogrenci: 0, mezun: 0, hoca: 0 }; hepsi.forEach(function (k) { n[k.p.durum]++; });
+      el('dz-say').textContent = hepsi.length ? n.ogrenci + ' öğrenci · ' + n.mezun + ' mezun · ' + n.hoca + ' öğretim üyesi' : '';
+      if (odak) { var f = ul.querySelector('[data-anahtar="' + odak + '"]'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    dzAra.addEventListener('input', dizinCiz);
+    function filtre(kapId, f) {
+      var kap = el(kapId);
+      kap.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-f]'); if (!b) return;
+        Array.prototype.forEach.call(kap.querySelectorAll('[data-f]'), function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+        f(b.getAttribute('data-f'));
+      });
+    }
+    filtre('dz-filtre', function (f) { dzF = f; dizinCiz(); });
+    function baglan(b, u) {
+      b.disabled = true; mesajK('dz-durum', ''); mesajK('agk-durum', '');
+      Mesaj.davet(u).then(function () { var m = Mesaj.baglantiDurumu(u) === 'bagli' ? ad(u) + ' ile bağlantı kuruldu.' : ad(u) + ' kişisine bağlantı daveti gönderildi.'; mesajK(current === 'agkisi' ? 'agk-durum' : 'dz-durum', m); },
+        function () { b.disabled = false; mesajK(current === 'agkisi' ? 'agk-durum' : 'dz-durum', 'Davet gönderilemedi.', true); });
+    }
+    function eylemTikla(e) {
+      var b = e.target.closest('[data-baglan],[data-mesaj],[data-duzenle]');
+      if (b) {
+        if (b.hasAttribute('data-duzenle')) { profilAc(); return true; }
+        if (b.hasAttribute('data-mesaj')) { Mesaj.sohbetAc(b.getAttribute('data-mesaj')); return true; }
+        baglan(b, b.getAttribute('data-baglan')); return true;
+      }
+      return false;
+    }
+    el('dz-liste').addEventListener('click', function (e) {
+      if (eylemTikla(e)) return;
+      var r = e.target.closest('[data-kisi]'); if (r) kisiAc(r.getAttribute('data-kisi'));
+    });
+    /* ---- kişi sayfası ---- */
+    function kisiAc(u) { agKisi = u; kisiCiz(); nav('agkisi'); }
+    function kisiCiz() {
+      var u = agKisi; if (!u) return;
+      var p = profiller[u], n = ad(u), mat = null;
+      if (!p && typeof Kisi !== 'undefined' && Kisi && Kisi.hepsi) mat = Kisi.hepsi().filter(function (m) { return m.dyn && m.id === u; })[0];
+      if (!p && mat) p = { durum: 'hoca', unvan: mat.unvan || '', kurum: mat.kurum || '', alan: '', sehir: '', yd: false };
+      if (!n && mat) n = mat.ad;
+      var av = el('agk-av'); av.style.setProperty('--av', renk(u)); av.textContent = n ? basHarf(n) : '';
+      el('agk-ust').textContent = p ? DURUM_AD[p.durum] : 'Kullanıcı';
+      el('agk-ad').textContent = n || '…';
+      var alt = p ? profilAlt(p) : 'Henüz ağ profili yok.'; el('agk-alt').textContent = alt; el('agk-alt').hidden = !alt;
+      var et = el('agk-etiket'); if (p) etiketler(et, { u: u, p: p }); else et.textContent = '';
+      eylem(el('agk-eylem'), u, true);
+      var ul = el('agk-bilgi'); ul.textContent = '';
+      function satir(l, v) { if (!v) return; var li = document.createElement('li'); li.className = 'agk-satir'; li.innerHTML = '<span class="agk-l"></span><span class="agk-v"></span>'; li.firstChild.textContent = l; li.lastChild.textContent = v; ul.appendChild(li); }
+      if (p) {
+        if (p.durum === 'ogrenci') satir('Sınıf', SINIF_AD[p.sinif]);
+        if (p.durum === 'mezun') { satir('Mezuniyet yılı', p.yil ? String(p.yil) : ''); satir('Görev', p.poz); }
+        if (p.durum === 'hoca') satir('Ünvan', p.unvan);
+        satir('Kurum', p.kurum); satir(p.yd ? 'Yurt dışında' : 'Şehir ya da ülke', p.sehir || (p.yd ? 'Evet' : ''));
+        satir('İlgi ve uzmanlık alanları', p.alan);
+      }
+      var ks = Object.keys(KULUP_INFO).filter(function (k) { return Hesap.tumUyeler(k).indexOf(u) >= 0; }).map(function (k) { return KULUP_INFO[k].ad; });
+      satir('Kulüpleri', ks.join(', '));
+      var il = ilanlar.filter(function (x) { return x.u === u; }).length; if (il) satir('Paylaştığı ilanlar', String(il));
+      var no = Hesap.numara(u); satir('ID', no);
+      if (u === uid && ozelNo) satir('Öğrenci numarası (yalnızca sen görürsün)', ozelNo);
+      ul.hidden = !ul.children.length;
+    }
+    el('agk-eylem').addEventListener('click', eylemTikla);
+    /* ---- ağ profilim ---- */
+    var apD = '', apS = '', apSil = false;
+    function apAlan(d) {
+      Array.prototype.forEach.call(document.querySelectorAll('#ap-form .ap-k'), function (k) { k.hidden = k.getAttribute('data-icin').split(' ').indexOf(d) < 0; });
+    }
+    function apRadyo(kapId, attr, v) { Array.prototype.forEach.call(el(kapId).querySelectorAll('[' + attr + ']'), function (b) { b.setAttribute('aria-checked', b.getAttribute(attr) === v ? 'true' : 'false'); }); }
+    function apGecerli() {
+      if (!DURUM_AD[apD]) return false;
+      if (apD === 'ogrenci') return !!SINIF_AD[apS] && /^[0-9]{0,12}$/.test(el('ap-no').value.trim());
+      if (apD === 'mezun') { var y = +el('ap-yil').value.trim(); return y >= 1950 && y <= new Date().getFullYear() + 1; }
+      return true;
+    }
+    function apKontrol() { el('ap-kaydet').disabled = !acik || !apGecerli(); }
+    function profilAc() {
+      var p = benimP();
+      apD = p ? p.durum : ''; apS = p && p.sinif ? p.sinif : ''; apSil = false;
+      apRadyo('ap-durum', 'data-d', apD); apRadyo('ap-sinif', 'data-s', apS); apAlan(apD);
+      el('ap-no').value = ozelNo; el('ap-yil').value = p && p.yil ? String(p.yil) : ''; el('ap-poz').value = p ? p.poz : '';
+      el('ap-unvan').value = p && p.unvan && p.durum === 'hoca' ? p.unvan : 'Prof. Dr.'; el('ap-kurum').value = p ? p.kurum : '';
+      el('ap-sehir').value = p ? p.sehir : ''; el('ap-yd').checked = !!(p && p.yd); el('ap-alan').value = p ? p.alan : '';
+      el('ap-cik').hidden = !p; el('ap-cik').textContent = 'Ağdan çık'; mesajK('ap-mesaj', '');
+      if (!p && Hesap.matematikciMi()) { apD = 'hoca'; apRadyo('ap-durum', 'data-d', apD); apAlan(apD); }
+      apKontrol(); nav('agprofil');
+    }
+    el('ap-durum').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (!b) return; apD = b.getAttribute('data-d'); apRadyo('ap-durum', 'data-d', apD); apAlan(apD); if (apD === 'hoca' && !el('ap-kurum').value.trim()) el('ap-kurum').value = 'Fırat Üniversitesi'; apKontrol(); });
+    el('ap-sinif').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; apS = b.getAttribute('data-s'); apRadyo('ap-sinif', 'data-s', apS); apKontrol(); });
+    ['ap-no', 'ap-yil'].forEach(function (id) { el(id).addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); apKontrol(); }); });
+    el('ap-form').addEventListener('submit', function (e) {
+      e.preventDefault(); if (!db || !uid || !apGecerli()) return;
+      var b = { durum: apD, sehir: el('ap-sehir').value.trim().replace(/\s+/g, ' ').slice(0, 60), yd: el('ap-yd').checked, alan: el('ap-alan').value.trim().replace(/\s+/g, ' ').slice(0, 160), t: Date.now() };
+      if (apD === 'ogrenci') b.sinif = apS;
+      if (apD === 'mezun') { b.yil = +el('ap-yil').value.trim(); b.poz = el('ap-poz').value.trim().replace(/\s+/g, ' ').slice(0, 60); }
+      if (apD === 'hoca') b.unvan = el('ap-unvan').value;
+      if (apD !== 'ogrenci') b.kurum = el('ap-kurum').value.trim().replace(/\s+/g, ' ').slice(0, 60);
+      var no = apD === 'ogrenci' ? el('ap-no').value.trim() : '';
+      el('ap-kaydet').disabled = true; mesajK('ap-mesaj', 'Kaydediliyor…');
+      db.doc('ag_profil/' + uid).set(b).then(function () {
+        return no !== ozelNo ? db.doc('ag_ozel/' + uid).set({ no: no, t: Date.now() }) : null;
+      }).then(function () { mesajK('ap-mesaj', 'Kaydedildi.'); profiller[uid] = gecerliP(b); ciz(); setTimeout(function () { if (current === 'agprofil') goBack(); }, 500); },
+        function () { apKontrol(); mesajK('ap-mesaj', 'Kaydedilemedi. Tekrar dene.', true); });
+    });
+    el('ap-cik').addEventListener('click', function () {
+      var b = this; if (!db || !uid) return;
+      if (!apSil) { apSil = true; b.textContent = 'Emin misin? Tekrar bas'; setTimeout(function () { apSil = false; if (b.isConnected) b.textContent = 'Ağdan çık'; }, 3500); return; }
+      b.disabled = true;
+      db.doc('ag_profil/' + uid).delete().then(function () { db.doc('ag_ozel/' + uid).delete().catch(function () {}); b.disabled = false; delete profiller[uid]; ciz(); if (current === 'agprofil') goBack(); },
+        function () { b.disabled = false; mesajK('ap-mesaj', 'Çıkılamadı. Tekrar dene.', true); });
+    });
+    /* ---- İlanlar ---- */
+    var ilF = '', ilTur = 'staj';
+    function ilanVerebilir() { var p = benimP(); return acik && !!db && ((p && (p.durum === 'mezun' || p.durum === 'hoca')) || Hesap.gelistiriciMi()); }
+    function baglanti(v) {
+      if (/^https?:\/\/[^\s<>"]+$/i.test(v)) return { tur: 'link', href: v };
+      if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v)) return { tur: 'mail', href: 'mailto:' + v };
+      return null;
+    }
+    function silDugme(kap, attr, id) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ag-sil'; b.setAttribute(attr, id); b.textContent = 'Sil'; kap.appendChild(b);
+    }
+    function ilanCiz() {
+      var kap = el('il-liste'), o = ilanlar.filter(function (x) { return !ilF || x.tur === ilF; });
+      kap.textContent = '';
+      o.forEach(function (x) {
+        var k = document.createElement('article'); k.className = 'ag-kart il-kart';
+        k.innerHTML = '<div class="il-ust"><span class="il-logo" aria-hidden="true"></span><div class="il-bas"><b class="il-ad"></b><span class="il-yer"></span></div><span class="ag-etiket"></span></div><p class="il-ac"></p><div class="il-alt"><span class="il-kim"></span><span class="il-eylem"></span></div>';
+        var lg = k.querySelector('.il-logo'), kn = x.kurum || ad(x.u) || '?'; lg.textContent = basHarf(kn); lg.style.setProperty('--av', renk(kn));
+        k.querySelector('.il-ad').textContent = x.baslik;
+        k.querySelector('.il-yer').textContent = [x.kurum, x.yer].filter(Boolean).join(' · ');
+        var et = k.querySelector('.ag-etiket'); et.textContent = TUR_AD[x.tur]; et.classList.add('t-' + x.tur);
+        var ac = k.querySelector('.il-ac'); ac.textContent = x.aciklama; ac.hidden = !x.aciklama;
+        k.querySelector('.il-kim').textContent = (ad(x.u) || 'Bir mezun') + ' paylaştı · ' + once(x.t);
+        var ey = k.querySelector('.il-eylem');
+        if (x.iletisim) {
+          var bl = baglanti(x.iletisim);
+          if (bl) { var a = document.createElement('a'); a.className = 'kt-onay il-git'; a.href = bl.href; if (bl.tur === 'link') { a.target = '_blank'; a.rel = 'noopener noreferrer'; } a.textContent = bl.tur === 'link' ? 'Başvur' : 'E-posta gönder'; a.setAttribute('aria-label', x.baslik + ': ' + a.textContent); ey.appendChild(a); }
+          else { var sp = document.createElement('span'); sp.className = 'il-iletisim'; sp.textContent = x.iletisim; k.insertBefore(sp, k.querySelector('.il-alt')); }
+        }
+        if (x.u === uid || Hesap.gelistiriciMi()) silDugme(ey, 'data-il-sil', x.id);
+        kap.appendChild(k);
+      });
+      el('il-bos').hidden = !!o.length; el('il-bos').textContent = ilanlar.length ? 'Bu türde ilan yok.' : 'Henüz ilan yok.';
+      var v = ilanVerebilir(); el('il-olustur').hidden = !v; if (!v && !el('il-form').hidden) ilForm(false);
+      el('il-not').hidden = v;
+    }
+    filtre('il-filtre', function (f) { ilF = f; ilanCiz(); });
+    function ilForm(on) {
+      el('il-form').hidden = !on; el('il-olustur').setAttribute('aria-expanded', on ? 'true' : 'false'); el('il-olustur').querySelector('span').textContent = on ? 'Kapat' : 'İlan paylaş';
+      if (on) { ['il-baslik', 'il-kurum', 'il-yer', 'il-aciklama', 'il-iletisim'].forEach(function (i) { el(i).value = ''; }); var p = benimP(); if (p && p.kurum) el('il-kurum').value = p.kurum; ilTur = 'staj'; apRadyo('il-tur', 'data-tur', ilTur); el('il-kaydet').disabled = true; mesajK('il-form-durum', ''); try { el('il-baslik').focus(); } catch (e) {} }
+    }
+    el('il-olustur').addEventListener('click', function () { ilForm(el('il-form').hidden); });
+    el('il-vazgec').addEventListener('click', function () { ilForm(false); });
+    el('il-tur').addEventListener('click', function (e) { var b = e.target.closest('[data-tur]'); if (!b) return; ilTur = b.getAttribute('data-tur'); apRadyo('il-tur', 'data-tur', ilTur); });
+    el('il-baslik').addEventListener('input', function () { el('il-kaydet').disabled = !this.value.trim(); });
+    el('il-form').addEventListener('submit', function (e) {
+      e.preventDefault(); if (!db || !uid || !el('il-baslik').value.trim()) return;
+      var f = function (i, n) { return el(i).value.trim().replace(/[ \t]+/g, ' ').slice(0, n); };
+      var b = { baslik: f('il-baslik', 80).replace(/\s+/g, ' '), kurum: f('il-kurum', 60), yer: f('il-yer', 60), tur: ilTur, aciklama: f('il-aciklama', 1000), iletisim: f('il-iletisim', 200).replace(/\s+/g, ''), u: uid, t: Date.now() };
+      el('il-kaydet').disabled = true; mesajK('il-form-durum', 'Paylaşılıyor…');
+      db.collection('ilan').doc().set(b).then(function () { ilForm(false); }, function () { el('il-kaydet').disabled = false; mesajK('il-form-durum', 'Paylaşılamadı. İlanı mezunlar ve öğretim üyeleri paylaşabilir.', true); });
+    });
+    function silTikla(attr, yol) {
+      return function (e) {
+        var b = e.target.closest('[' + attr + ']'); if (!b || !db) return;
+        if (!b.classList.contains('onay')) { b.classList.add('onay'); b.textContent = 'Silinsin mi?'; setTimeout(function () { if (b.isConnected) { b.classList.remove('onay'); b.textContent = 'Sil'; } }, 3500); return; }
+        b.disabled = true; db.doc(yol + '/' + b.getAttribute(attr)).delete().catch(function () { b.disabled = false; b.textContent = 'Silinemedi'; });
+      };
+    }
+    el('il-liste').addEventListener('click', silTikla('data-il-sil', 'ilan'));
+    /* ---- Etkinlikler ---- */
+    function saatYaz(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function etkKart(x, gecmis) {
+      var d = new Date(x.tarih), k = document.createElement('article'); k.className = 'ag-kart et-kart' + (gecmis ? ' gecmis' : '');
+      k.innerHTML = '<div class="et-gun" aria-hidden="true"><b></b><span></span></div><div class="et-ic"><b class="et-ad"></b><span class="et-zy"></span><p class="et-ac"></p><div class="et-alt"><span class="et-n"></span><span class="et-eylem"></span></div></div>';
+      k.querySelector('.et-gun b').textContent = d.getDate(); k.querySelector('.et-gun span').textContent = AY_K[d.getMonth()];
+      k.querySelector('.et-ad').textContent = x.baslik;
+      k.querySelector('.et-zy').textContent = [d.getDate() + ' ' + AY[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '') + ' ' + GUN[d.getDay()] + ', ' + saatYaz(x.tarih), x.yer].filter(Boolean).join(' · ');
+      var ac = k.querySelector('.et-ac'); ac.textContent = x.aciklama; ac.hidden = !x.aciklama;
+      var kt = katilim[x.id] || [], ben = kt.indexOf(uid) >= 0, n = kt.length;
+      k.querySelector('.et-n').textContent = gecmis ? (ad(x.u) ? ad(x.u) + ' ekledi' : '') : (n ? n + ' kişi katılıyor' : 'İlk katılan sen ol') ;
+      var ey = k.querySelector('.et-eylem');
+      if (!gecmis && acik) { var b = document.createElement('button'); b.type = 'button'; b.className = 'kt-onay et-katil' + (ben ? ' ikincil' : ''); b.setAttribute('data-katil', x.id); b.setAttribute('aria-pressed', ben ? 'true' : 'false'); b.textContent = ben ? 'Katılıyorsun' : 'Katıl'; b.setAttribute('aria-label', x.baslik + ': ' + (ben ? 'katılıyorsun, vazgeçmek için bas' : 'katıl')); ey.appendChild(b); }
+      if (x.u === uid || Hesap.gelistiriciMi()) silDugme(ey, 'data-et-sil', x.id);
+      return k;
+    }
+    function etkCiz() {
+      var simdi = Date.now(), gelecek = etkinlikler.filter(function (x) { return x.tarih >= simdi - 3 * 3600000; }), gecmis = etkinlikler.filter(function (x) { return x.tarih < simdi - 3 * 3600000; }).reverse().slice(0, 20);
+      var kap = el('et-liste'); kap.textContent = ''; gelecek.forEach(function (x) { kap.appendChild(etkKart(x, false)); });
+      el('et-bos').hidden = !!gelecek.length;
+      var gk = el('et-gecmis-liste'); gk.textContent = ''; gecmis.forEach(function (x) { gk.appendChild(etkKart(x, true)); });
+      el('et-gecmis').hidden = !gecmis.length; el('et-gecmis-n').textContent = gecmis.length ? '· ' + gecmis.length : '';
+      var v = acik && !!db && (!!benimP() || Hesap.gelistiriciMi());
+      el('et-olustur').hidden = !v; el('et-not').hidden = v || !acik; if (!v && !el('et-form').hidden) etForm(false);
+    }
+    function gunYaz(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function etZaman() { var g = el('et-gun').value, sa = el('et-saat').value || '00:00'; if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) return NaN; var p = g.split('-'), q = sa.split(':'); return new Date(+p[0], +p[1] - 1, +p[2], +q[0] || 0, +q[1] || 0).getTime(); }
+    function etKontrol() { var z = etZaman(); el('et-kaydet').disabled = !el('et-baslik').value.trim() || !(z > Date.now() - 3600000); }
+    function etForm(on) {
+      el('et-form').hidden = !on; el('et-olustur').setAttribute('aria-expanded', on ? 'true' : 'false'); el('et-olustur').querySelector('span').textContent = on ? 'Kapat' : 'Etkinlik ekle';
+      if (on) { ['et-baslik', 'et-yer', 'et-aciklama'].forEach(function (i) { el(i).value = ''; }); var d = new Date(); el('et-gun').min = gunYaz(d); d.setDate(d.getDate() + 7); el('et-gun').value = gunYaz(d); el('et-saat').value = '14:00'; mesajK('et-form-durum', ''); etKontrol(); try { el('et-baslik').focus(); } catch (e) {} }
+    }
+    el('et-olustur').addEventListener('click', function () { etForm(el('et-form').hidden); });
+    el('et-vazgec').addEventListener('click', function () { etForm(false); });
+    ['et-baslik', 'et-gun', 'et-saat'].forEach(function (i) { el(i).addEventListener('input', etKontrol); el(i).addEventListener('change', etKontrol); });
+    el('et-form').addEventListener('submit', function (e) {
+      e.preventDefault(); etKontrol(); if (!db || !uid || el('et-kaydet').disabled) return;
+      var b = { baslik: el('et-baslik').value.trim().replace(/\s+/g, ' ').slice(0, 80), tarih: etZaman(), yer: el('et-yer').value.trim().replace(/\s+/g, ' ').slice(0, 60), aciklama: el('et-aciklama').value.trim().slice(0, 500), u: uid, t: Date.now() };
+      el('et-kaydet').disabled = true; mesajK('et-form-durum', 'Ekleniyor…');
+      db.collection('etkinlik').doc().set(b).then(function () { etForm(false); }, function () { etKontrol(); mesajK('et-form-durum', 'Eklenemedi. Tekrar dene.', true); });
+    });
+    function etTikla(e) {
+      var b = e.target.closest('[data-katil]');
+      if (b && db && uid) {
+        var id = b.getAttribute('data-katil'), ben = (katilim[id] || []).indexOf(uid) >= 0, r = db.doc('etkinlik/' + id + '/k/' + uid); b.disabled = true;
+        (ben ? r.delete() : r.set({ t: Date.now() })).catch(function () { b.disabled = false; });
+        return;
+      }
+      silTikla('data-et-sil', 'etkinlik')(e);
+    }
+    el('et-liste').addEventListener('click', etTikla); el('et-gecmis-liste').addEventListener('click', etTikla);
+    /* ---- Mezun Yönetim Kurulu seçimi ---- */
+    var scAdayAcik = false;
+    function zamanCiz(sd) {
+      var y = sd.yil, adim = [
+        { t: '1 Eylül ' + y, b: 'Duyuru', s: 'Mezunlara “Yönetim Kuruluna aday ol” bildirimi gider.' },
+        { t: '1 Eylül – 1 Ekim ' + y, b: 'Adaylık süreci', s: 'Mezunlar bu bir aylık sürede adaylıklarını açıklayabilir.' },
+        { t: '1 Ekim – 8 Ekim ' + y + ', 00:00', b: 'Oylama', s: 'Bütün mezunlar adaylara oy verebilir.' },
+        { t: '8 Ekim ' + y, b: 'Sonuçlar', s: 'En çok oy alan 5 kişi Yönetim Kurulu, en çok oy alan Başkan olur.' }
+      ], i = { once: -1, aday: 1, oy: 2, sonuc: 4 }[sd.faz];
+      var ol = el('sc-zaman'); ol.textContent = '';
+      adim.forEach(function (a, k) {
+        var li = document.createElement('li'), dr = k < i || (sd.faz !== 'once' && k === 0) ? 'bitti' : k === i ? 'simdi' : 'sonra';
+        li.className = 'sc-adim ' + dr; li.innerHTML = '<span class="sc-nokta" aria-hidden="true"></span><span class="sc-adim-ic"><b></b><span class="sc-t"></span><span class="sc-s"></span></span>';
+        li.querySelector('b').textContent = a.t + ' · ' + a.b; li.querySelector('.sc-s').textContent = a.s;
+        li.querySelector('.sc-t').textContent = dr === 'simdi' ? 'Şu an' : dr === 'bitti' ? 'Tamamlandı' : '';
+        if (dr === 'simdi') li.setAttribute('aria-current', 'step');
+        ol.appendChild(li);
+      });
+    }
+    function adaySatir(a, sd, sonuc, sira) {
+      var li = document.createElement('li'), row = document.createElement('div'), p = profiller[a.u];
+      row.className = 'ky-row sc-aday'; row.style.setProperty('--av', renk(a.u));
+      row.innerHTML = '<button class="sc-kim" type="button"><span class="ky-av" aria-hidden="true"></span><span class="ky-txt"><span class="ky-ad"></span><span class="ke-s"></span><span class="sc-not"></span></span></button><span class="kt-btns"></span>';
+      var n = ad(a.u); row.querySelector('.sc-kim').setAttribute('data-kisi', a.u);
+      row.querySelector('.ky-av').textContent = n ? basHarf(n) : '';
+      row.querySelector('.ky-ad').textContent = n || '…';
+      row.querySelector('.ke-s').textContent = p ? profilAlt(p) : '';
+      var nt = row.querySelector('.sc-not'); nt.textContent = a.not ? '“' + a.not + '”' : ''; nt.hidden = !a.not;
+      var kb = row.querySelector('.kt-btns'), b;
+      function etiket(t, c) { var x = document.createElement('span'); x.className = 'ag-etiket ' + (c || ''); x.textContent = t; kb.appendChild(x); }
+      if (sonuc) {
+        if (sira === 0 && a.n > 0) etiket('Başkan', 'e-kurul'); else if (sira < 5 && a.n > 0) etiket('Kurul', 'e-kurul');
+        etiket(a.n + ' oy', 'e-sayi');
+      } else if (sd.faz === 'oy') {
+        var mez = benimP() && benimP().durum === 'mezun';
+        if (oyum === a.u) etiket('Oyun', 'e-mezun');
+        else if (mez && !oyum) { b = document.createElement('button'); b.type = 'button'; b.className = 'kt-onay'; b.setAttribute('data-oy', a.u); b.textContent = 'Oy ver'; b.setAttribute('aria-label', (n || 'Aday') + ': oy ver'); kb.appendChild(b); }
+      } else if (sd.faz === 'aday' && a.u === uid) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'gp-uye-sil'; b.setAttribute('data-cekil', '1'); b.textContent = 'Çekil'; kb.appendChild(b);
+      }
+      if (Hesap.gelistiriciMi() && !sonuc && a.u !== uid) { b = document.createElement('button'); b.type = 'button'; b.className = 'gp-uye-sil'; b.setAttribute('data-kaldir-aday', a.u); b.textContent = 'Kaldır'; kb.appendChild(b); }
+      li.appendChild(row); return li;
+    }
+    function secimCiz() {
+      var sd = secimDurumu(), y = sd.yil, mez = !!benimP() && benimP().durum === 'mezun';
+      var baslik = { once: 'Seçim zamanı değil', aday: 'Adaylık süreci', oy: 'Oylama aşaması', sonuc: y + ' sonuçları açıklandı' }[sd.faz];
+      var alt = { once: 'Adaylık 1 Eylül ' + y + '’de başlar; oylama 1–8 Ekim arasında yapılır.', aday: '1 Ekim ' + y + '’e kadar mezunlar aday olabilir.', oy: '1–8 Ekim 00:00 arası oy kullanılabilir.', sonuc: 'Bir sonraki seçimde adaylık 1 Eylül ' + (y + 1) + '’de başlar.' }[sd.faz];
+      el('sc-simdi-t').textContent = baslik; el('sc-simdi-s').textContent = alt; el('sc-simdi').className = 'sc-simdi f-' + sd.faz;
+      zamanCiz(sd);
+      /* kurul: son tamamlanan seçimin sonuçları */
+      var kr = kurul(sd.kurul), kk = el('sc-kurul');
+      el('sc-kurul-k').hidden = !kr.length || sd.faz === 'sonuc'; el('sc-kurul-h').textContent = 'Mezun Yönetim Kurulu · ' + sd.kurul + ' seçimi';
+      kk.textContent = ''; kr.forEach(function (a, i) { kk.appendChild(adaySatir(a, sd, true, i)); });
+      /* adaylar ya da sonuçlar */
+      var sonuc = sd.faz === 'sonuc', l = adayListe(y);
+      if (!sonuc) l = l.slice().sort(function (a, b) { return a.t - b.t; });
+      el('sc-aday-k').hidden = sd.faz === 'once';
+      el('sc-aday-b').textContent = sonuc ? 'Sonuçlar' : 'Adaylar';
+      var ul = el('sc-adaylar'); ul.textContent = ''; l.forEach(function (a, i) { ul.appendChild(adaySatir(a, sd, sonuc, i)); });
+      el('sc-aday-n').textContent = l.length ? '· ' + l.length + ' aday' : '';
+      el('sc-aday-bos').hidden = !!l.length; el('sc-aday-bos').textContent = sonuc ? 'Bu yıl aday olmadı.' : 'Henüz aday yok.';
+      var adayim = !!(adaylar[y] || {})[uid], ab = el('sc-aday-ol');
+      ab.hidden = !(sd.faz === 'aday' && mez && !adayim); if (ab.hidden && scAdayAcik) adayForm(false);
+      if (sd.faz === 'oy' && mez && oyum) mesajK('sc-mesaj', 'Oyunu kullandın. Sonuçlar 8 Ekim’de açıklanır.');
+      else if ((sd.faz === 'aday' || sd.faz === 'oy') && !mez && acik) mesajK('sc-mesaj', benimP() ? 'Yalnızca mezunlar aday olabilir ve oy verebilir.' : 'Aday olmak ya da oy vermek için ağ profilinde durumunu “Mezun” seç.');
+      else if (!el('sc-mesaj').classList.contains('hata')) mesajK('sc-mesaj', '');
+      if (current === 'secim') { var bk = secimBekleyen(); if (bk) try { localStorage.setItem(SC_LS + ':' + uid, bk); } catch (e) {} }
+    }
+    function adayForm(on) { scAdayAcik = on; el('sc-aday-form').hidden = !on; el('sc-aday-ol').setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { el('sc-not').value = ''; try { el('sc-not').focus(); } catch (e) {} } }
+    el('sc-aday-ol').addEventListener('click', function () { adayForm(!scAdayAcik); });
+    el('sc-vazgec').addEventListener('click', function () { adayForm(false); });
+    el('sc-aday-form').addEventListener('submit', function (e) {
+      e.preventDefault(); if (!db || !uid) return;
+      var y = secimDurumu().yil; el('sc-kaydet').disabled = true;
+      db.doc('secim/' + y + '/aday/' + uid).set({ n: 0, not: el('sc-not').value.trim().replace(/\s+/g, ' ').slice(0, 280), t: Date.now() }).then(function () { el('sc-kaydet').disabled = false; adayForm(false); mesajK('sc-mesaj', 'Adaylığın açıklandı.'); },
+        function () { el('sc-kaydet').disabled = false; mesajK('sc-mesaj', 'Aday olunamadı. Adaylık süreci bitmiş olabilir.', true); });
+    });
+    function oyVer(b, a) {
+      var sd = secimDurumu(), y = sd.yil, c = (adaylar[y] || {})[a]; if (!db || !uid || !c || sd.faz !== 'oy') return;
+      if (!b.classList.contains('onay')) {
+        Array.prototype.forEach.call(document.querySelectorAll('#sc-adaylar [data-oy].onay'), function (x) { x.classList.remove('onay'); x.textContent = 'Oy ver'; });
+        b.classList.add('onay'); b.textContent = 'Onayla'; setTimeout(function () { if (b.isConnected && b.classList.contains('onay')) { b.classList.remove('onay'); b.textContent = 'Oy ver'; } }, 4000); return;
+      }
+      b.disabled = true; mesajK('sc-mesaj', '');
+      var ar = db.doc('secim/' + y + '/aday/' + a), orf = db.doc('secim/' + y + '/oy/' + uid), yeni = { n: c.n + 1, not: c.not, t: c.t }, oy = { a: a, t: Date.now() };
+      var is = typeof db.batch === 'function' ? db.batch().set(ar, yeni).set(orf, oy).commit() : ar.set(yeni).then(function () { return orf.set(oy); });
+      is.then(function () { oyum = a; secimCiz(); }, function () { b.disabled = false; b.classList.remove('onay'); b.textContent = 'Oy ver'; mesajK('sc-mesaj', 'Oy kaydedilemedi. Biri aynı anda oy vermiş olabilir; tekrar dene.', true); });
+    }
+    function secimTikla(e) {
+      var b = e.target.closest('[data-oy],[data-cekil],[data-kaldir-aday],[data-kisi]'); if (!b) return;
+      if (b.hasAttribute('data-oy')) { oyVer(b, b.getAttribute('data-oy')); return; }
+      if (b.hasAttribute('data-kisi')) { kisiAc(b.getAttribute('data-kisi')); return; }
+      var y = secimDurumu().yil, u = b.hasAttribute('data-cekil') ? uid : b.getAttribute('data-kaldir-aday');
+      if (!b.classList.contains('onay')) { b.classList.add('onay'); b.textContent = 'Emin misin?'; setTimeout(function () { if (b.isConnected) { b.classList.remove('onay'); b.textContent = b.hasAttribute('data-cekil') ? 'Çekil' : 'Kaldır'; } }, 3500); return; }
+      b.disabled = true; db.doc('secim/' + y + '/aday/' + u).delete().then(function () { mesajK('sc-mesaj', u === uid ? 'Adaylıktan çekildin.' : 'Aday kaldırıldı.'); }, function () { b.disabled = false; mesajK('sc-mesaj', 'İşlem yapılamadı.', true); });
+    }
+    el('sc-adaylar').addEventListener('click', secimTikla); el('sc-kurul').addEventListener('click', secimTikla);
+    /* ---- genel ---- */
+    function ciz() {
+      ustCiz(); dizinCiz(); ilanCiz(); etkCiz();
+      if (current === 'secim' || !el('v-secim').hidden) secimCiz();
+      if (current === 'agkisi') kisiCiz();
+    }
+    function tazele() { bagla(); ciz(); }
+    Hesap.dinle(tazele);
+    var sonFaz = '';
+    setInterval(function () { var sd = secimDurumu(), k = sd.yil + sd.faz; if (k !== sonFaz) { sonFaz = k; if (db) bagla(); ciz(); } else if (current === 'top') etkCiz(); }, 60000);
+    tazele();
+    return {
+      tazele: tazele, baglantilar: function () { dizinCiz(); if (current === 'agkisi') kisiCiz(); },
+      sekme: function (id) { if (id === 'tp-dizin') dizinCiz(); },
+      goster: function (name) { if ((name === 'top' || name === 'secim') && db) bagla(); if (name === 'top') ciz(); if (name === 'secim') secimCiz(); if (name === 'agkisi') kisiCiz(); },
+      kisiAc: kisiAc
+    };
   })();
   /* Ayarlar > Şikayetler, Talep ve öneriler: her kullanıcının kendi belgesi (bildirim/<id>); hepsini yalnızca uygulama sahibi okur */
   var Bildirim = (function () {

@@ -69,7 +69,17 @@
   }
   var dbApi = Object.freeze({
     collection: function (p) { return colRef(fs.collection(p)); },
-    doc: function (p) { return docRef(fs.doc(p)); }
+    doc: function (p) { return docRef(fs.doc(p)); },
+    /* birlikte yazılan belgeler (ör. seçimde oy ve adayın sayısı): ya hepsi yazılır ya hiçbiri */
+    batch: function () {
+      var b = fs.batch(), o = {
+        set: function (r, d) { b.set(fs.doc(r.path), enc(d)); return o; },
+        update: function (r, d) { b.update(fs.doc(r.path), enc(d)); return o; },
+        delete: function (r) { b.delete(fs.doc(r.path)); return o; },
+        commit: function () { return b.commit().then(function () {}, function (e) { throw hata(e); }); }
+      };
+      return o;
+    }
   });
 
   /* Kişiler: adlar profil/<id> belgelerinde; avatar adın baş harflerinden */
