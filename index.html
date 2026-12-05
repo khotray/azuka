@@ -1344,7 +1344,13 @@ body.dr-acik { overflow: hidden; }
 .dr-foto-sec { border: 1px solid var(--line); }
 /* Ana ekran: konular yalnızca geliştiricide (Akış | Konular); Mesajlar, Gruplar, Profil alt çubukta */
 body:not(.ev-konu) #topic-chip, body:not(.ev-konu) #konu-pick, body:not(.ev-konu) #go-tanim, body:not(.ev-konu) #go-ornek, body:not(.ev-konu) #go-fayda, body:not(.ev-konu) #go-mat { display: none !important; }
-body:not(.ev-mesaj) #go-mesajlar { display: none !important; }
+body:not(.ev-mesaj) #go-mesajlar, body:not(.on-home) #go-mesajlar, html.giris-acik #go-mesajlar { display: none !important; }
+/* Mesajlar ve Gruplar: ana sayfanın sağ üstünde; kırmızı rozet sağ üstte (birebir), turuncu sağ altta (gruplar) */
+.ust-mesaj.topic-chip { order: 2; margin: 4px 0 0 auto; position: relative; width: 46px; height: 46px; padding: 0; gap: 0; border-radius: 16px; display: grid; place-items: center; text-shadow: none; }
+.ust-mesaj svg { width: 24px; height: 24px; display: block; }
+.ust-mesaj:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ust-mesaj .ab-rozet { top: -6px; left: auto; right: -6px; }
+.ust-mesaj .ab-rozet.turuncu { top: auto; bottom: -6px; }
 .ms-sec button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .ms-sec-n { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: inline-grid; place-items: center; background: #DC2626; color: #FFFFFF; font-size: 11px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .ms-sec-n[hidden] { display: none; }
@@ -1357,7 +1363,7 @@ body:not(.ev-mesaj) #go-mesajlar { display: none !important; }
 .ms-panel[hidden] { display: none; }
 body:not(.ev-profil) #go-profil { display: none !important; }
 body.ev-bekle #sec-menu, body.ev-bekle #topic-chip { visibility: hidden; }
-/* Alt çubuk: Ana sayfa, Mesajlar, Gruplar, e, Oyunlar, Profil, Ayarlar; bulunulan bölümün ikonu etkin görünür */
+/* Alt çubuk: Ana sayfa, e, Oyunlar, Ayarlar; bulunulan bölümün ikonu etkin görünür (Mesajlar ana sayfanın sağ üstünde) */
 .alt-bar { flex: none; position: relative; z-index: 3; align-self: center; width: min(calc(100% + 12px), 520px); margin: 0 0 calc(8px + env(safe-area-inset-bottom, 0px)); view-transition-name: alt-bar; }
 /* görünüm seçili temadan gelir: her tema .topic-chip için kendi zeminini, kenarını ve yazı rengini tanımlar */
 .alt-bar.topic-chip { display: flex; justify-content: space-around; align-items: center; gap: 0; padding: 5px 6px; border-radius: 26px; font-size: 16px; letter-spacing: normal; }
@@ -2965,6 +2971,7 @@ button.ot:active { transform: scale(.97); }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     Geri
   </button>
+  <button type="button" class="topic-chip ust-mesaj" id="go-mesajlar" aria-label="Mesajlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8 8 0 0 1-11.6 7.2L3.5 20.5l1.3-4.6A8 8 0 1 1 20.5 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span class="ab-rozet" id="mesaj-rozet" hidden></span><span class="ab-rozet turuncu" id="grup-rozet" hidden></span></button>
   <button class="brand" id="brand" type="button" hidden aria-label="Z-Tekno. Giriş ekranını yeniden göster">
     <svg class="brand-mark" viewBox="868 314 264 326" aria-hidden="true"><use href="#z-top" fill="#FCB222"/><use href="#z-bot" fill="#FCB222"/></svg>
     <svg class="brand-word" viewBox="851 701 294 57" aria-hidden="true"><use href="#z-word" fill="currentColor"/></svg>
@@ -4936,7 +4943,6 @@ button.ot:active { transform: scale(.97); }
 </main>
 <nav class="alt-bar topic-chip" id="alt-bar" aria-label="Bölümler">
   <button type="button" class="ab" id="go-ana" data-ab="ana" aria-label="Ana sayfa"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.8l8.5 7.2"/><path d="M5.8 9.3V20h4.4v-5.6h3.6V20h4.4V9.3"/></svg></span></button>
-  <button type="button" class="ab" id="go-mesajlar" data-ab="mesaj" aria-label="Mesajlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8 8 0 0 1-11.6 7.2L3.5 20.5l1.3-4.6A8 8 0 1 1 20.5 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></span><span class="ab-rozet" id="mesaj-rozet" hidden></span><span class="ab-rozet turuncu" id="grup-rozet" hidden></span></button>
   <button type="button" class="ab" id="go-e" data-ab="e" aria-label="Mezun–öğrenci ağı"><span class="ab-ic"><span class="e-sym" aria-hidden="true">e</span></span></button>
   <button type="button" class="ab" id="go-eglence" data-ab="oyun" aria-label="Oyunlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 6.8h8.8a5.2 5.2 0 0 1 5.1 4.2l.85 4.5a2.7 2.7 0 0 1-4.6 2.3l-2.3-2.4H8.55l-2.3 2.4a2.7 2.7 0 0 1-4.6-2.3l.85-4.5a5.2 5.2 0 0 1 5.1-4.2z"/><path d="M7.9 9.7v3.4M6.2 11.4h3.4"/><circle cx="15.6" cy="10.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="12.6" r="1.1" fill="currentColor" stroke="none"/></svg></span></button>
   <button type="button" class="ab" id="go-ayarlar" data-ab="ayar" aria-label="Ayarlar"><span class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.64L10.02 1.79A10.4 10.4 0 0 1 13.98 1.79L14.25 4.64A7.7 7.7 0 0 1 15.61 5.20L17.82 3.38A10.4 10.4 0 0 1 20.62 6.18L18.80 8.39A7.7 7.7 0 0 1 19.36 9.75L22.21 10.02A10.4 10.4 0 0 1 22.21 13.98L19.36 14.25A7.7 7.7 0 0 1 18.80 15.61L20.62 17.82A10.4 10.4 0 0 1 17.82 20.62L15.61 18.80A7.7 7.7 0 0 1 14.25 19.36L13.98 22.21A10.4 10.4 0 0 1 10.02 22.21L9.75 19.36A7.7 7.7 0 0 1 8.39 18.80L6.18 20.62A10.4 10.4 0 0 1 3.38 17.82L5.20 15.61A7.7 7.7 0 0 1 4.64 14.25L1.79 13.98A10.4 10.4 0 0 1 1.79 10.02L4.64 9.75A7.7 7.7 0 0 1 5.20 8.39L3.38 6.18A10.4 10.4 0 0 1 6.18 3.38L8.39 5.20A7.7 7.7 0 0 1 9.75 4.64Z"/><circle cx="12" cy="12" r="3.6"/></svg></span></button>
@@ -7486,7 +7492,7 @@ var BGX = (function () {
       try { i.focus({ preventScroll: true }); var n = i.value.length; i.setSelectionRange(n, n); } catch (e) {}
     });
   })();
-  var BOLUM_KOK = { mesajlar: 'mesaj', top: 'e', eglence: 'oyun', ayarlar: 'ayar' };   /* alt çubuktaki bölümlerin kök sayfaları */
+  var BOLUM_KOK = { top: 'e', eglence: 'oyun', ayarlar: 'ayar' };   /* alt çubuktaki bölümlerin kök sayfaları; Mesajlar ana sayfanın alt sayfası */
   /* Telefonun geri tuşu: her sayfa geçişi tarayıcı geçmişine bir kayıt ekler; geri tuşu (popstate) uygulamada bir önceki sayfaya döner.
      Açılır katmanlar (konu ve çocuk seçici, arka plan önizlemesi, kâğıt) da kendi kaydını ekler; geri tuşu önce onları kapatır.
      Ana ekranda geri tuşu uygulamadan çıkar. claude.ai içinde (çerçevede) geçmişe dokunulmaz. Android uygulaması window.__androidBack'i çağırır. */
@@ -12195,7 +12201,7 @@ var BGX = (function () {
       gz.hidden = gt.hidden = !gn; gz.textContent = gt.textContent = gn > 99 ? '99+' : String(gn || '');
       el('go-mesajlar').setAttribute('aria-label', 'Mesajlar' + (n ? ', ' + n + ' yeni' : '') + (gn ? ', gruplarda ' + gn + ' yeni' : ''));
     }
-    el('go-mesajlar').addEventListener('click', function () { if (current !== 'mesajlar') msMesaj(''); bolumeGec('mesajlar'); });
+    el('go-mesajlar').addEventListener('click', function () { if (current === 'mesajlar') return; msMesaj(''); nav('mesajlar'); });
     el('go-profil').addEventListener('click', function () { prMesaj(''); nav('profil'); });
     /* Mesajlar sayfası: Sohbetler ve Gruplar sekmeleri */
     var msTab = 'sohbet', msSec = el('ms-sec');
