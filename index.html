@@ -517,7 +517,7 @@ body.home-plain #konu-pick .kp-sym { filter: none; }
 @keyframes eSwapIn { from { transform: scale(1.6); opacity: 0; } }
 /* e sayfası: simgeli sekmeler, kayan seçim */
 #v-top .etabs {
-  position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 4px; padding: 4px; overflow: visible;
+  position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.05fr) minmax(0, .95fr) minmax(0, 1.2fr); gap: 4px; padding: 4px; overflow: visible;
   border-radius: 20px; background: var(--line); scroll-snap-type: none;
 }
 .tab-thumb {
@@ -3456,6 +3456,7 @@ a.il-git { display: inline-flex; align-items: center; text-decoration: none; --a
         <button class="tab" type="button" role="tab" id="tb-dizin" aria-selected="true" aria-controls="tp-dizin" style="--tc: #7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2.5"/><circle cx="12.5" cy="10" r="2.6"/><path d="M8.8 16.6c.6-1.8 2.1-2.8 3.7-2.8s3.1 1 3.7 2.8"/><path d="M3 7.5h3.5M3 12h3.5M3 16.5h3.5"/></svg><span class="tab-l">Dizin</span></button>
         <button class="tab" type="button" role="tab" id="tb-ilan" aria-selected="false" aria-controls="tp-ilan" tabindex="-1" style="--tc: #D97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18"/><path d="M11 12.5v1.8h2v-1.8"/></svg><span class="tab-l">İlanlar</span></button>
         <button class="tab" type="button" role="tab" id="tb-kulup" aria-selected="false" aria-controls="tp-kulup" tabindex="-1" style="--tc: #2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span class="tab-l">Kulüpler</span></button>
+        <button class="tab" type="button" role="tab" id="tb-koy" aria-selected="false" aria-controls="tp-koy" tabindex="-1" style="--tc: #0D9488"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20h19"/><path d="M4.5 20v-8.5L9.5 7l5 4.5V20"/><path d="M8 20v-4h3v4"/><path d="M14.5 13.5l3-2.6 3 2.6V20"/></svg><span class="tab-l">Köyler</span></button>
         <button class="tab" type="button" role="tab" id="tb-etk" aria-selected="false" aria-controls="tp-etk" tabindex="-1" style="--tc: #0D9488"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h3v3h-3z"/></svg><span class="tab-l">Etkinlikler</span></button>
       </div>
       <div class="tpanel" id="tp-dizin" role="tabpanel" aria-labelledby="tb-dizin">
@@ -3505,6 +3506,16 @@ a.il-git { display: inline-flex; align-items: center; text-decoration: none; --a
           <p class="kl-durum" id="ko-durum" role="status" hidden></p>
         </form>
         <ul class="plist" id="kl-liste"></ul>
+        </div>
+      </div>
+      <div class="tpanel" id="tp-koy" role="tabpanel" aria-labelledby="tb-koy" hidden>
+        <div class="koy-wrap" id="koy-wrap">
+          <ul class="koy-grid" id="koy-grid" aria-label="Matematik köyleri">
+            <li class="koy-t" style="--kv: #0D9488; --kv2: #0F766E"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">NMK</span></li>
+            <li class="koy-t" style="--kv: #16A34A; --kv2: #15803D"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Çakılarası</span></li>
+            <li class="koy-t" style="--kv: #0284C7; --kv2: #0369A1"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Gökova</span></li>
+            <li class="koy-t" style="--kv: #D97706; --kv2: #B45309"><span class="koy-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 33L22 19l16 14"/><path pathLength="1" d="M10 30v24h24V30"/><path pathLength="1" d="M18 54V44h8v10"/><path pathLength="1" d="M28 24v-8h4v11.5"/><path pathLength="1" d="M38 44l10-9 10 9"/><path pathLength="1" d="M41 41.5V54h14V41.5"/><path pathLength="1" d="M46 54v-6h4v6"/><circle pathLength="1" cx="50" cy="13" r="5"/><path pathLength="1" d="M3 54h58"/></svg></span><span class="koy-ad">Bilimler Köyü</span></li>
+          </ul>
         </div>
       </div>
       <div class="tpanel" id="tp-etk" role="tabpanel" aria-labelledby="tb-etk" hidden>
@@ -9929,7 +9940,7 @@ var BGX = (function () {
       tabs.forEach(function (t, k) {
         var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
         var pnl = document.getElementById(t.getAttribute('aria-controls')); pnl.hidden = !on;
-        if (on) { pnl.classList.remove('from-right', 'from-left'); void pnl.offsetWidth; pnl.classList.add(dir); if (typeof Ag !== 'undefined' && Ag) Ag.sekme(pnl.id); }
+        if (on) { pnl.classList.remove('from-right', 'from-left'); void pnl.offsetWidth; if (!(pnl.id === 'tp-koy' && koyFx())) pnl.classList.add(dir); if (typeof Ag !== 'undefined' && Ag) Ag.sekme(pnl.id); }
       });
       cur = i;
       thumb();
