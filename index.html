@@ -1567,6 +1567,9 @@ body.kl-bgli #v-kulup .kl-bas:not(.sr-only) { align-self: flex-start; width: fit
 .ku-etiket { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--av, #2563EB); background: color-mix(in srgb, var(--av, #2563EB) 13%, transparent); }
 .ku-etiket svg { width: 14px; height: 14px; }
 .pl-btn.ku-var { cursor: default; }
+#kt-gonder[hidden] { display: none; }
+.pl-btn.ku-yok .pl-t, .pl-btn.ku-yok .pl-av { opacity: .55; }
+.pl-btn.ku-yok .ku-etiket { color: var(--muted); background: var(--line); }
 .pl-btn.ku-var:active { background: none; }
 #km-liste:empty, #km-liste[hidden] { display: none; }
 .kl-kilit { margin: 0; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); color: var(--muted); font-size: 14.5px; }
@@ -4081,7 +4084,7 @@ a.il-git { display: inline-flex; align-items: center; text-decoration: none; --a
       <div class="set-list">
         <button class="set-row" type="button" id="go-kullanicilar">
           <span class="set-ic" style="--sc: #0F766E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>
-          <span class="set-txt"><span class="set-t">Kullanıcılar</span><span class="set-s">Rolleri ver: standart, matematikçi, geliştirici</span></span>
+          <span class="set-txt"><span class="set-t">Kullanıcılar</span><span class="set-s">Rolleri ver: standart, lisans, YL ve DR matematik, matematikçi, geliştirici</span></span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -9994,7 +9997,9 @@ var BGX = (function () {
   var KULUP_RE = /^(?:[A-E]|k[a-z0-9]{6,24})$/, KULUP_SABIT = { A: 1, B: 1, C: 1, D: 1, E: 1 };
   function kulupRenk(k) { return (KULUP_INFO[k] && KULUP_INFO[k].renk) || 'var(--av1)'; }
   /* Hesap: kimlik, rol (geliştirici, matematikçi, standart), kullanıcı kaydı ve kulüp yönetimi (başkan, yetkili) */
-  var ROLLER = { standart: 'Standart', cocuk: 'Çocuk', veli: 'Veli', matematikci: 'Matematikçi', gelistirici: 'Geliştirici' };
+  var ROLLER = { standart: 'Standart', lisans: 'Lisans Matematik', yl: 'YL Matematik', dr: 'DR Matematik', cocuk: 'Çocuk', veli: 'Veli', matematikci: 'Matematikçi', gelistirici: 'Geliştirici' };
+  /* Lisans, YL ve DR Matematik hesapları Standart ile aynı ekranları görür; üniversite kulüplerine yalnızca onlar katılır */
+  var UNI_ROL = { lisans: 1, yl: 1, dr: 1 };
   /* Yönetim kuruluna başkan ve sosyal medya sorumlusunun eklediği ünvanlar (kulup_ekip/<kulüp>) */
   var EKIP_UNVAN = { sorumlu_yardimci: 'Sorumlu başkan yardımcısı', fahri_yardimci: 'Fahri başkan yardımcısı', fahri_uye: 'Fahri yönetim kurulu üyesi', fahri_danisman: 'Fahri danışman' };
   /* Kulübün yönetim grubu (kulüp adıyla otomatik kurulur): başkan, başkan yardımcısı, sosyal medya sorumlusu ve bu ünvanlılar; kulübün hocası girmez */
@@ -11268,7 +11273,9 @@ var BGX = (function () {
     function ktCiz(k) {
       var goster = talepGerek(k) && canWrite;
       ktKart.hidden = !goster; if (!goster) { ktMesaj(''); return; }
-      var bekl = !!benimTalep;
+      var bekl = !!benimTalep, uni = !!UNI_ROL[Hesap.rol()];
+      ktBtn.hidden = !bekl && !uni;
+      if (!bekl && !uni) { ktT.textContent = 'Bu kulübün üyesi değilsin.'; ktS.textContent = 'Üniversite kulüplerine yalnızca Lisans, YL ve DR Matematik hesapları katılabilir.'; return; }
       ktT.textContent = bekl ? 'Katılma talebin gönderildi' : 'Bu kulübün üyesi değilsin.';
       ktS.textContent = bekl ? 'Başkan, başkan yardımcısı ya da sosyal medya sorumlusu onaylayınca üye olursun.' : 'Katılmak için talep gönder. Başkan, başkan yardımcısı ya da sosyal medya sorumlusu onaylayınca üye olursun.';
       ktBtn.querySelector('span').textContent = bekl ? 'Talebi geri çek' : 'Katılma talebi gönder';
@@ -11300,6 +11307,10 @@ var BGX = (function () {
           b.classList.add('ku-var'); b.setAttribute('aria-disabled', 'true');
           var e = document.createElement('span'); e.className = 'ku-etiket'; e.innerHTML = TIK + '<span>Üye</span>'; b.appendChild(e);
           b.setAttribute('aria-label', u.ad + ', ' + (gs.length ? GOREV[gs[0]] : 'kulüp üyesi'));
+        } else if (!UNI_ROL[u.rol]) {
+          b.classList.add('ku-var', 'ku-yok'); b.setAttribute('aria-disabled', 'true');
+          var e2 = document.createElement('span'); e2.className = 'ku-etiket'; e2.textContent = 'Katılamaz'; b.appendChild(e2);
+          b.setAttribute('aria-label', u.ad + ', kulübe katılamaz: yalnızca Lisans, YL ve DR Matematik hesapları katılır');
         } else b.setAttribute('data-uye-ekle', u.id);
         kuSecListe.appendChild(li); n++;
       });
@@ -12038,7 +12049,7 @@ var BGX = (function () {
      Mesajlaşma için iki kişinin bağlantılı olması gerekir: biri davet gönderir (baglanti_davet/<gönderen>_<hedef>),
      öteki Davetler kutusundan kabul edince bağlantı kurulur (baglanti/<küçük kimlik>_<büyük kimlik>); mesajlar sohbet/<bağlantı>/m altında.
      Okunma bilgisi data/users/<kimlik>/sohbet/okundu belgesinde tutulur. */
-  var MESAJ_ROL = { standart: 1, matematikci: 1, gelistirici: 1 };
+  var MESAJ_ROL = { standart: 1, lisans: 1, yl: 1, dr: 1, matematikci: 1, gelistirici: 1 };
   var Mesaj = (function () {
     function el(id) { return document.getElementById(id); }
     var db = null, uid = null, acik = false, abone = [], baglar = [], gelen = [], giden = [], okundu = {}, okY = false, adlar = {}, roller = {};
@@ -12133,7 +12144,7 @@ var BGX = (function () {
       li.appendChild(row); return li;
     }
     function liste(ul, bas, ogeler) { ul.textContent = ''; ogeler.forEach(function (li) { ul.appendChild(li); }); ul.hidden = !ogeler.length; if (bas) bas.hidden = !ogeler.length; }
-    function rolAdi(id) { var r = roller[id]; return r === 'matematikci' ? 'Matematikçi' : r === 'gelistirici' ? 'Geliştirici' : 'Kullanıcı'; }
+    function rolAdi(id) { var r = roller[id]; return r && r !== 'standart' && ROLLER[r] ? ROLLER[r] : 'Kullanıcı'; }
     /* ---- Gelen mesajlar ---- */
     function msMesaj(m, err) { var d = el('ms-durum'); d.textContent = m || ''; d.hidden = !m; d.classList.toggle('hata', !!err); }
     var kisiler = null, kisiYuk = false, araEl = el('ms-ara');
